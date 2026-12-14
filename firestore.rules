@@ -1,12 +1,5 @@
 rules_version = '2';
 
-// Reglas del panel de tareas de Weeping Rose.
-// Pégalas en Consola de Firebase > Firestore Database > Reglas > Publicar.
-//
-// - Administración: solo la cuenta kaalabaloo@weepingrose.invalid (usuario "kaalabaloo").
-// - Miembros: cuentas con un documento users/{uid} activo, creado por la administración.
-//   Pueden ver todas las tareas y cambiar SOLO el estado de las tareas que tienen asignadas.
-// - Cualquier otra cuenta no puede leer ni escribir nada.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -31,8 +24,6 @@ service cloud.firestore {
       return s in ['todo', 'progress', 'review', 'done'];
     }
 
-    // Tarea completa (la escribe la administración): área de la lista fija
-    // y fecha límite vacía o en formato AAAA-MM-DD.
     function validTask(d) {
       return validStatus(d.status)
         && d.area in ['bugs', 'arte', 'audio', 'marketing', 'programacion', 'diseno', 'ux']
@@ -44,13 +35,9 @@ service cloud.firestore {
 
     match /users/{uid} {
       allow read: if isAdmin() || isMember();
-      // La administración crea, edita y desactiva cuentas.
-      // (El primer acceso de kaalabaloo crea su propio perfil de admin.)
       allow create, update, delete: if isAdmin();
     }
 
-    // Aviso de lanzamiento: cualquiera puede apuntarse (solo crear, no leer).
-    // El id es el SHA-256 del email, así que apuntarse dos veces se rechaza.
     match /subscribers/{id} {
       allow create: if request.resource.data.keys().hasOnly(['name', 'email', 'lang', 'consent', 'createdAt'])
         && request.resource.data.name is string
@@ -63,7 +50,6 @@ service cloud.firestore {
       allow read, delete: if isAdmin();
     }
 
-    // Bandeja de opiniones: cualquiera puede enviar; solo la administración lee.
     match /feedback/{id} {
       allow create: if request.resource.data.keys().hasOnly(['name', 'message', 'rating', 'lang', 'createdAt'])
         && request.resource.data.name is string && request.resource.data.name.size() <= 80

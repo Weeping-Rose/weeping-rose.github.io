@@ -1,17 +1,8 @@
-/* Weeping Rose · capa interactiva de la web
-   - Portada: la basílica a oscuras; el puntero es la linterna. Polvo en suspensión.
-   - Apariciones al hacer scroll.
-   - Puertas de la basílica delante de la portada: se abren despacio con un clic (o con scroll).
-   - Reglas: filas grandes; el vídeo sigue al cursor.
-   - Leyenda: un tallo con espinas crece mientras lees y las rosas florecen.
-   - Galería: el scroll vertical desplaza las capturas en horizontal.
-   - Títulos que suben palabra a palabra y botones magnéticos. */
 (function () {
   "use strict";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var canHover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
 
-  /* ---------- Hero flashlight ---------- */
   var hero = document.getElementById("hero");
   if (hero) {
     var target = { x: 0.68, y: 0.42 }, pos = { x: 0.68, y: 0.42 }, radius = 260, lit = false, t0 = performance.now();
@@ -26,11 +17,9 @@
       if (!lit) { lit = true; hero.classList.add("is-lit"); }
     });
     hero.addEventListener("pointerleave", function () { lit = false; });
-    // Clic mantenido: la linterna se abre más.
     hero.addEventListener("pointerdown", function () { hero.dataset.boost = "1"; });
     window.addEventListener("pointerup", function () { delete hero.dataset.boost; });
 
-    // Polvo en suspensión, más visible cerca de la luz.
     var cv = hero.querySelector(".hero__dust"), ctx = cv && cv.getContext("2d"), motes = [], W = 0, H = 0, dpr = 1;
     function resize() {
       if (!cv) return;
@@ -50,7 +39,6 @@
       if (!visible) return;
       var k = reduce ? 1 : 0.12;
       if (!lit && canHover) {
-        // Sin puntero: la luz vaga despacio, como alguien buscando.
         var t = (now - t0) / 1000;
         target.x = 0.62 + Math.sin(t * 0.35) * 0.16; target.y = 0.42 + Math.sin(t * 0.53) * 0.12;
         k = 0.03;
@@ -61,7 +49,6 @@
       }
       pos.x += (target.x - pos.x) * k; pos.y += (target.y - pos.y) * k;
       var want = hero.dataset.boost ? 420 : (canHover ? 260 : 300);
-      // Parpadeo leve, como una linterna vieja.
       var flicker = reduce ? 0 : (Math.random() < 0.02 ? -40 : 0);
       radius += (want + flicker - radius) * 0.15;
       setVars();
@@ -83,7 +70,6 @@
     setVars(); requestAnimationFrame(frame);
   }
 
-  /* ---------- Scroll reveal ---------- */
   var items = document.querySelectorAll(".reveal, .thorn__chapter");
   if ("IntersectionObserver" in window && !reduce) {
     var io = new IntersectionObserver(function (es) {
@@ -92,7 +78,6 @@
     items.forEach(function (el) { io.observe(el); });
   } else items.forEach(function (el) { el.classList.add("is-in"); });
 
-  /* ---------- Rules: the video follows your cursor over each row ---------- */
   var rules = document.getElementById("rules"), peek = document.getElementById("peek");
   if (rules && peek && canHover && window.innerWidth > 860) {
     var pv = peek.querySelector("video");
@@ -126,7 +111,6 @@
     });
   }
 
-  /* ---------- Legend: a thorny vine grows as you read; roses bloom ---------- */
   var thorn = document.querySelector(".thorn"), vine = thorn && thorn.querySelector(".vine");
   if (thorn && vine) {
     var NS = "http://www.w3.org/2000/svg", stem = null, stemLen = 0, leaves = [];
@@ -145,7 +129,6 @@
       lin("thornL", [["0", "#e6b3b0"], ["0.45", "#7d1a29"], ["1", "#2a050b"]], "1", "0");
       lin("leafGrad", [["0", "#4f7a3c"], ["0.5", "#2c4a22"], ["1", "#142410"]], "1", "1");
       vine.appendChild(defs);
-      // Tallo con volumen: base oscura, cuerpo granate y un brillo fino a un lado.
       var d = "M" + cx + " 0", step = 80, amp = Math.min(8, w * 0.12), pts = [];
       for (var y = 0, i = 0; y < h; y += step, i++) {
         var x2 = cx + (i % 2 ? -amp : amp), y2 = Math.min(h, y + step);
@@ -158,21 +141,18 @@
       stemLen = stem.getTotalLength();
       stems.forEach(function (e) { e.style.strokeDasharray = stemLen; e.style.strokeDashoffset = stemLen; });
       stem.others = stems;
-      // Espinas largas y curvas, con la punta clara como en el dibujo.
       for (var ty = 22, n = 0; ty < h - 10; ty += 30, n++) {
         var pt = stem.getPointAtLength(Math.min(stemLen, ty * stemLen / h)), side = n % 2 ? -1 : 1, len = 13 + (n * 5) % 8;
         var tx = pt.x + side * 2.2, curl = (n % 3) - 1;
         var th = mk("path", { "class": "vine__thorn grow", fill: side > 0 ? "url(#thornR)" : "url(#thornL)",
           d: "M" + tx + "," + (pt.y - 4) + " Q" + (tx + side * len * 0.55) + "," + (pt.y - 4.5 + curl) + " " + (tx + side * len) + "," + (pt.y - len * 0.7 + curl * 2) + " Q" + (tx + side * len * 0.5) + "," + (pt.y + 0.8) + " " + tx + "," + (pt.y + 4) + " Z" });
         th.dataset.y = pt.y; vine.appendChild(th); leaves.push(th);
-        // Espinita pequeña intercalada.
         if (n % 2 === 0) {
           var pt2 = stem.getPointAtLength(Math.min(stemLen, (ty + 15) * stemLen / h)), s2 = -side;
           var t2 = mk("path", { "class": "vine__thorn grow", fill: s2 > 0 ? "url(#thornR)" : "url(#thornL)", d: "M" + (pt2.x + s2 * 2) + "," + (pt2.y - 2) + " L" + (pt2.x + s2 * 7) + "," + (pt2.y - 6) + " L" + (pt2.x + s2 * 2) + "," + (pt2.y + 2) + " Z" });
           t2.dataset.y = pt2.y; vine.appendChild(t2); leaves.push(t2);
         }
       }
-      // Hojas dentadas con nervio central y nervios laterales.
       pts.forEach(function (p, k) {
         if (k % 2) return;
         var side = -p.side, bx = cx - p.side * 2, by = p.y + 22, L = 32, Wd = 10, ang = side > 0 ? -30 : -150;
@@ -191,7 +171,6 @@
       update();
     }
     var chapters = thorn.querySelectorAll(".thorn__chapter");
-    // Parte el texto de cada capítulo en palabras para revelarlo poco a poco.
     chapters.forEach(function (c) {
       var body = c.querySelector("p:last-of-type");
       if (!body) return;
@@ -215,7 +194,6 @@
       (stem.others || [stem]).forEach(function (e) { e.style.strokeDashoffset = (stemLen * (1 - g)).toFixed(1); });
       var reach = g * r.height;
       leaves.forEach(function (l) { l.classList.toggle("is-on", Number(l.dataset.y) < reach); });
-      // Cada capítulo avanza con el scroll: la rosa crece y el texto se va revelando.
       chapters.forEach(function (c) {
         var cr = c.getBoundingClientRect();
         var q = reduce ? 1 : Math.max(0, Math.min(1, (vh * 0.9 - cr.top) / (vh * 0.55)));
@@ -227,7 +205,6 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else build();
     build();
 
-    // Al florecer una rosa caen unos pétalos sobre su imagen (una sola vez).
     if ("IntersectionObserver" in window && !reduce) {
       var po = new IntersectionObserver(function (es) {
         es.forEach(function (e) {
@@ -251,7 +228,6 @@
     }
   }
 
-  /* ---------- Gallery: vertical scroll drives a horizontal track ---------- */
   var hs = document.getElementById("hscroll"), track = document.getElementById("track");
   var wide = window.matchMedia("(hover: hover) and (min-width: 861px)");
   if (hs && track) {
@@ -269,7 +245,7 @@
       track.style.transform = "translate3d(" + (-p * dist).toFixed(1) + "px,0,0)";
       var vw = window.innerWidth;
       shots.forEach(function (sh) {
-        var b = sh.getBoundingClientRect(), c = (b.left + b.width / 2 - vw / 2) / vw; // -1..1
+        var b = sh.getBoundingClientRect(), c = (b.left + b.width / 2 - vw / 2) / vw;
         sh.style.setProperty("--par", (c * -40).toFixed(1) + "px");
         sh.style.setProperty("--ry", (c * -10).toFixed(2) + "deg");
       });
@@ -278,7 +254,6 @@
     window.addEventListener("resize", hsSize);
     window.addEventListener("load", hsSize);
     hsSize();
-    // Linterna: solo se ve lo que ilumina el cursor (con un leve parpadeo).
     shots.forEach(function (sh) {
       sh.addEventListener("pointermove", function (e) {
         var b = sh.getBoundingClientRect();
@@ -290,7 +265,6 @@
     });
   }
 
-  /* ---------- Headings rise word by word ---------- */
   var heads = document.querySelectorAll(".section h2");
   if (!reduce && "IntersectionObserver" in window) {
     var hio = new IntersectionObserver(function (es) {
@@ -313,7 +287,6 @@
     });
   }
 
-  /* ---------- Magnetic buttons ---------- */
   if (canHover && !reduce) {
     document.querySelectorAll(".btn").forEach(function (b) {
       b.classList.add("is-mag");
@@ -326,7 +299,6 @@
     });
   }
 
-  /* ---------- The basilica doors: click (or scroll) to open them, slowly ---------- */
   var gate = document.getElementById("gate"), doors = document.getElementById("doors");
   if (gate && doors && !reduce) {
     var gp = 0, gTick = false, anim = 0;
@@ -335,7 +307,6 @@
       gTick = false;
       var span = Math.max(1, gate.offsetHeight - window.innerHeight);
       gp = Math.max(0, Math.min(1, window.scrollY / span));
-      // Primero giran las hojas (0–65 %), después atraviesas el umbral (50–100 %).
       var open = Math.min(1, gp / 0.65), zoom = Math.max(0, (gp - 0.5) / 0.5);
       doors.style.setProperty("--o", open.toFixed(4));
       doors.style.setProperty("--z", zoom.toFixed(4));
@@ -352,7 +323,6 @@
       doors.style.setProperty("--tx", (e.clientX / window.innerWidth - 0.5).toFixed(3));
       doors.style.setProperty("--ty", (e.clientY / window.innerHeight - 0.5).toFixed(3));
     });
-    // Un clic abre las puertas despacio (unos 4 s) desplazando la página.
     doors.addEventListener("click", function () {
       if (anim) return;
       var from = window.scrollY, to = gate.offsetHeight - window.innerHeight, dur = 4200, t0 = performance.now();
@@ -365,10 +335,8 @@
       }
       anim = requestAnimationFrame(step);
     });
-    // Si el usuario toca la rueda durante la animación, se la devolvemos.
     window.addEventListener("wheel", function () { if (anim) { cancelAnimationFrame(anim); anim = 0; document.documentElement.style.scrollBehavior = ""; } }, { passive: true });
   }
-  /* ---------- Field notebook: drag the polaroids, click to look closer ---------- */
   var book = document.getElementById("notebook"), lb = document.querySelector(".lightbox");
   if (book) {
     var z = 10;
@@ -384,7 +352,7 @@
       var dx = 0, dy = 0, sx = 0, sy = 0, moved = false, down = false;
       pol.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPhoto(pol); } });
       pol.addEventListener("pointerdown", function (e) {
-        if (!canHover) return; // en táctil, tocar abre la foto
+        if (!canHover) return;
         down = true; moved = false; sx = e.clientX - dx; sy = e.clientY - dy;
         pol.setPointerCapture(e.pointerId); pol.style.zIndex = ++z;
       });
@@ -400,11 +368,9 @@
       pol.addEventListener("click", function () { if (!canHover) openPhoto(pol); });
     });
   }
-  /* ---------- Behind the game: deal the cards, tilt with the cursor, flip on click ---------- */
   var deck = document.getElementById("deck");
   if (deck) {
     var cards = deck.querySelectorAll(".card");
-    // Antes de repartir, todas las cartas están apiladas en el centro.
     function stack() {
       var d = deck.getBoundingClientRect(), cx = d.left + d.width / 2, cy = d.top + d.height / 2;
       cards.forEach(function (c, i) {
@@ -424,8 +390,6 @@
     }
     cards.forEach(function (c) {
       var btn = c.querySelector(".card__inner");
-      // Las cartas con enlace se dan la vuelta al pasar el ratón y abren el perfil al hacer clic.
-      // En táctil, el primer toque las voltea y el segundo abre el enlace.
       btn.addEventListener("click", function (e) {
         var isLink = btn.tagName === "A";
         if (isLink && canHover) return;
@@ -449,7 +413,6 @@
       });
     });
   }
-  /* ---------- Steam CTA: votive candles that light and go out ---------- */
   var cta = document.getElementById("cta"), candles = document.querySelectorAll(".candle");
   if (cta && candles.length) {
     function count() {
@@ -459,7 +422,7 @@
     }
     function toggle(c) {
       var now = Date.now();
-      if (c._t && now - c._t < 600) return; // evita parpadeos al rozar
+      if (c._t && now - c._t < 600) return;
       c._t = now;
       var on = !c.classList.contains("is-lit");
       c.classList.toggle("is-lit", on);
@@ -471,7 +434,6 @@
       c.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") toggle(c); });
       c.addEventListener("click", function () { toggle(c); });
     });
-    // Algunas ya están encendidas, como en cualquier iglesia; de vez en cuando una se apaga sola y otra se enciende.
     candles.forEach(function (c) { if (Math.random() < 0.35) c.classList.add("is-lit"); });
     count();
     if (!reduce) setInterval(function () {

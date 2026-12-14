@@ -32,15 +32,13 @@
 
   <p class="banner" id="demo-banner" hidden>Modo demo: los datos se guardan solo en este navegador. Usuarios de prueba: <b>kaalabaloo</b>, <b>ana</b> y <b>leo</b>, contraseña <b>demo1234</b>. <button class="link" type="button" id="btn-reset-demo">Restablecer demo</button></p>
 
-  <!-- Sin configurar -->
   <main class="center-card" id="view-unconfigured" hidden>
     <div class="card">
       <h1>Panel no configurado</h1>
-      <p>Falta conectar el panel de tareas con Firebase. Sigue los pasos del archivo <code>LEEME.md</code> del repositorio.</p>
+      <p>No se ha podido conectar con el servidor. Inténtalo de nuevo más tarde.</p>
     </div>
   </main>
 
-  <!-- Login -->
   <main class="center-card" id="view-login" hidden>
     <form class="card login" id="login-form" method="post" action="#" novalidate>
       <img src="../assets/img/rose.png" alt="" width="56" height="56" class="login__rose">
@@ -53,7 +51,6 @@
     </form>
   </main>
 
-  <!-- Panel -->
   <div class="wrap" id="view-app" hidden>
     <header class="head">
       <div>
@@ -99,7 +96,6 @@
     <main id="groups"><div class="empty">Cargando las tareas…</div></main>
   </div>
 
-  <!-- Editor de tarea -->
   <dialog class="dlg" id="dlg-task">
     <form method="dialog" id="task-form" class="dlg__body">
       <h2 id="task-dlg-title">Nueva tarea</h2>
@@ -129,7 +125,6 @@
     </form>
   </dialog>
 
-  <!-- Equipo -->
   <dialog class="dlg" id="dlg-users">
     <div class="dlg__body">
       <h2>Contribuidores</h2>
@@ -150,7 +145,6 @@
     </div>
   </dialog>
 
-  <!-- Suscriptores -->
   <dialog class="dlg dlg--wide" id="dlg-subs">
     <div class="dlg__body">
       <h2>Aviso de lanzamiento</h2>
@@ -164,7 +158,6 @@
     </div>
   </dialog>
 
-  <!-- Opiniones -->
   <dialog class="dlg dlg--wide" id="dlg-feedback">
     <div class="dlg__body">
       <h2>Bandeja de opiniones</h2>
@@ -174,7 +167,6 @@
     </div>
   </dialog>
 
-  <!-- Contraseña -->
   <dialog class="dlg" id="dlg-password">
     <form method="dialog" id="password-form" class="dlg__body" novalidate>
       <h2>Cambiar contraseña</h2>

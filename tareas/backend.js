@@ -1,8 +1,3 @@
-// Capa de datos del panel de tareas.
-// - FirebaseBackend: producción (Firebase Auth + Firestore). Los permisos reales
-//   los impone firestore.rules; aquí solo se reflejan para la interfaz.
-// - DemoBackend: datos en localStorage para probar el panel sin Firebase
-//   (solo en localhost o con ?demo en la URL). Imita las mismas reglas.
 import { firebaseConfig, USER_DOMAIN, ADMIN_USERNAME } from "./firebase-config.js";
 
 const FB = "https://www.gstatic.com/firebasejs/11.0.2/";
@@ -27,9 +22,6 @@ function friendlyError(e) {
 export class BackendError extends Error {}
 const wrap = (e) => (e instanceof BackendError ? e : new BackendError(friendlyError(e)));
 
-/* ------------------------------------------------------------------ */
-/* Firebase                                                            */
-/* ------------------------------------------------------------------ */
 async function createFirebaseBackend() {
   const [appMod, authMod, fsMod] = await Promise.all([
     import(FB + "firebase-app.js"), import(FB + "firebase-auth.js"), import(FB + "firebase-firestore.js")
@@ -96,7 +88,6 @@ async function createFirebaseBackend() {
         (e) => onErr && onErr(friendlyError(e)));
     },
     async createUser(username, displayName, password) {
-      // Se usa una segunda instancia de Firebase para no cerrar la sesión de la administración.
       const second = initializeApp(firebaseConfig, "alta-" + Date.now());
       try {
         const sAuth = A.getAuth(second);
@@ -111,8 +102,6 @@ async function createFirebaseBackend() {
     async updateUser(uid, patch) {
       try { await F.updateDoc(F.doc(db, "users", uid), patch); } catch (e) { throw wrap(e); }
     },
-    // Borra el perfil (sin él no puede entrar) y lo quita de las tareas asignadas.
-    // La cuenta de acceso de Firebase sigue existiendo, pero ya no da acceso a nada.
     async deleteUser(uid) {
       try {
         const tasks = await F.getDocs(F.query(F.collection(db, "tasks"), F.where("assignees", "array-contains", uid)));
@@ -145,7 +134,6 @@ async function createFirebaseBackend() {
     async deleteTask(id) {
       try { await F.deleteDoc(F.doc(db, "tasks", id)); } catch (e) { throw wrap(e); }
     },
-    // Bandejas públicas (solo administración)
     watchInbox(name, cb, onErr) {
       return F.onSnapshot(F.collection(db, name),
         (s) => cb(s.docs.map((d) => ({ id: d.id, ...d.data() }))),
@@ -160,13 +148,10 @@ async function createFirebaseBackend() {
   };
 }
 
-/* ------------------------------------------------------------------ */
-/* Demo (localStorage)                                                 */
-/* ------------------------------------------------------------------ */
 function createDemoBackend() {
   const KEY = "wr-tareas-demo-v3";
   const SESSION = "wr-tareas-demo-session";
-  const PUB = "wr-demo-public"; // lo que escriben los formularios públicos en modo demo
+  const PUB = "wr-demo-public";
   const inboxListeners = new Set();
   const listeners = { auth: new Set(), users: new Set(), tasks: new Set() };
   const uid = () => Math.random().toString(36).slice(2, 12);

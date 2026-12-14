@@ -1,8 +1,3 @@
-// Formularios públicos: aviso de lanzamiento y bandeja de opiniones.
-// Se guardan en Firestore (colecciones "subscribers" y "feedback"); solo la
-// administración puede leerlos, desde el panel /tareas/.
-// Sin Firebase configurado: en localhost se guardan en el navegador (modo demo);
-// en la web publicada los formularios avisan de que aún no están disponibles.
 import { firebaseConfig, FEEDBACK_DOC_URL } from "../tareas/firebase-config.js";
 
 const FB = "https://www.gstatic.com/firebasejs/11.0.2/";
@@ -23,7 +18,6 @@ const T = {
 };
 const t = (k) => T[k][lang()];
 
-// Enlace del doc de opiniones
 const docLink = document.getElementById("feedback-doc-link");
 if (docLink && FEEDBACK_DOC_URL) { docLink.href = FEEDBACK_DOC_URL; docLink.target = "_blank"; docLink.rel = "noopener"; }
 
@@ -35,7 +29,6 @@ function store() {
       const [{ initializeApp }, F] = await Promise.all([import(FB + "firebase-app.js"), import(FB + "firebase-firestore.js")]);
       const db = F.getFirestore(initializeApp(firebaseConfig, "public"));
       return {
-        // El id es un hash del email: así un mismo email no se apunta dos veces.
         async subscribe(d, id) { await F.setDoc(F.doc(db, "subscribers", id), { ...d, createdAt: F.serverTimestamp() }); },
         async feedback(d) { await F.addDoc(F.collection(db, "feedback"), { ...d, createdAt: F.serverTimestamp() }); }
       };

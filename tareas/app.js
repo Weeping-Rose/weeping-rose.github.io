@@ -31,8 +31,6 @@ function show(view) {
   $("who").hidden = view !== "view-app";
 }
 
-/* ---------------------------- Áreas, dependencias y fechas ---------------------------- */
-// Áreas fijas, en el orden en que se muestran.
 const AREAS = [
   ["bugs", "Bugs"],
   ["arte", "Arte"],
@@ -45,21 +43,17 @@ const AREAS = [
 const OTHER = "otras";
 const areaKey = (t) => (AREAS.some(([k]) => k === t.area) ? t.area : OTHER);
 const areaLabel = (k) => (AREAS.find(([x]) => x === k) || [, "Otras"])[1];
-// Desempate estable: cuándo entró la tarea en su área.
 const areaSince = (t) => Number(t.areaSince) || tsMillis(t.createdAt) || 0;
 
-// Dependencias: t.dependsOn es una lista de ids de otras tareas.
 const taskById = (id) => state.tasks.find((x) => x.id === id);
 const depsOf = (t) => (Array.isArray(t.dependsOn) ? t.dependsOn : []).map(taskById).filter(Boolean);
 const isBlocked = (t) => t.status !== "done" && depsOf(t).some((d) => d.status !== "done");
-// ¿Depende "t" (directa o indirectamente) de la tarea con id "targetId"? Evita ciclos al elegir.
 function dependsOnId(t, targetId, seen = new Set()) {
   if (!t || seen.has(t.id)) return false;
   seen.add(t.id);
   return depsOf(t).some((d) => d.id === targetId || dependsOnId(d, targetId, seen));
 }
 
-// Fechas límite: "AAAA-MM-DD", en hora local.
 const todayISO = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 const dayDiff = (iso) => Math.round((new Date(iso + "T00:00:00") - new Date(todayISO() + "T00:00:00")) / 86400000);
 const isOverdue = (t) => !!t.due && t.status !== "done" && t.due < todayISO();
@@ -74,7 +68,6 @@ function dueText(t) {
   return "Vence el " + date + (n <= 7 ? " (" + n + " días)" : "");
 }
 
-/* ---------------------------- Filtros ---------------------------- */
 function chips(boxId, items, key) {
   const box = $(boxId); box.textContent = "";
   items.forEach(([value, label]) => {
@@ -115,7 +108,6 @@ function matches(t) {
   return true;
 }
 
-/* ---------------------------- Render ---------------------------- */
 function renderCounts() {
   const all = state.tasks.filter(inScope);
   const n = all.length;
@@ -198,7 +190,6 @@ function taskRow(t, depth = 0) {
   return row;
 }
 
-// Orden base dentro de cada área: urgentes (o vencidas) primero, luego por fecha límite.
 function compareTasks(a, b) {
   const ua = isUrgent(a) ? 1 : 0, ub = isUrgent(b) ? 1 : 0;
   if (ua !== ub) return ub - ua;
@@ -207,8 +198,6 @@ function compareTasks(a, b) {
   return areaSince(a) - areaSince(b) || String(a.id).localeCompare(String(b.id));
 }
 
-// Coloca cada tarea debajo de las tareas de su misma lista de las que depende,
-// para hacerlas en ese orden. Devuelve [tarea, nivel de sangría].
 function orderByDependencies(items) {
   const inList = new Set(items.map((t) => t.id));
   const out = [], placed = new Set(), visiting = new Set();
@@ -265,11 +254,9 @@ async function setStatus(t, next) {
   finally { state.pending.delete(t.id); render(); }
 }
 
-/* ---------------------------- Diálogos ---------------------------- */
 document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => b.closest("dialog").close()));
 
 let editing = null;
-// Dependencias elegidas en el editor.
 let draftDeps = [];
 function renderDepPicker() {
   const list = $("task-deps"); list.textContent = "";
@@ -281,7 +268,6 @@ function renderDepPicker() {
   });
   const sel = $("dep-add"); sel.textContent = "";
   const ph = el("option", null, draftDeps.length ? "Añadir otra tarea…" : "Elige una tarea…"); ph.value = ""; sel.appendChild(ph);
-  // Ni ella misma, ni las ya elegidas, ni las que dependen de esta (crearía un ciclo).
   const options = state.tasks.filter((t) => (!editing || (t.id !== editing.id && !dependsOnId(t, editing.id))) && !draftDeps.includes(t.id));
   shownAreas().forEach((k) => {
     const inArea = options.filter((t) => areaKey(t) === k).sort(compareTasks);
@@ -346,7 +332,6 @@ $("task-form").addEventListener("submit", async (ev) => {
   } catch (e) { $("task-error").textContent = e.message; }
   finally { $("task-save").disabled = false; }
 });
-// Borra varias tareas y quita sus ids de las dependencias de las demás.
 async function deleteTasks(ids) {
   const gone = new Set(ids);
   for (const id of ids) await state.be.deleteTask(id);
@@ -365,7 +350,6 @@ async function removeTask(t) {
   catch (e) { toast(e.message, true); return false; }
 }
 
-/* Resumen de todas las tareas (desplegable, solo administración) */
 const ovSel = new Set();
 function renderOverview() {
   $("overview").hidden = !isAdmin();
@@ -399,14 +383,12 @@ function syncOverviewBar(all) {
   $("ov-all").checked = !!all.length && n === all.length;
   $("ov-all").indeterminate = n > 0 && n < all.length;
 }
-// Botón de arriba a la derecha que abre la lista.
 function setOverviewOpen(open) {
   $("ov-panel").hidden = !open;
   $("ov-toggle").setAttribute("aria-expanded", String(open));
 }
 $("ov-toggle").addEventListener("click", () => setOverviewOpen($("ov-panel").hidden));
 document.addEventListener("click", (e) => {
-  // Los confirm() y la propia lista no deben cerrarla.
   if (!$("ov-panel").hidden && e.target.isConnected && !$("overview").contains(e.target)) setOverviewOpen(false);
 });
 document.addEventListener("keydown", (e) => {
@@ -429,7 +411,6 @@ $("task-delete").addEventListener("click", async () => {
   if (editing && await removeTask(editing)) $("dlg-task").close();
 });
 
-/* Equipo */
 function renderUsers() {
   const ul = $("users-list"); ul.textContent = "";
   [...state.users].sort((a, b) => (b.role === "admin") - (a.role === "admin") || (a.displayName || "").localeCompare(b.displayName || "", "es"))
@@ -480,7 +461,6 @@ $("user-form").addEventListener("submit", async (ev) => {
   finally { btn.disabled = false; }
 });
 
-/* Suscriptores y opiniones (solo administración) */
 const fmtDate = (v) => { const ms = tsMillis(v); return ms ? new Date(ms).toLocaleString("es-ES", { dateStyle: "short", timeStyle: "short" }) : ""; };
 const byNewest = (a, b) => tsMillis(b.createdAt) - tsMillis(a.createdAt);
 function setBadge(id, n) { const b = $(id); b.textContent = n; b.classList.toggle("zero", !n); }
@@ -553,7 +533,6 @@ function renderFeedback() {
 }
 $("btn-feedback").addEventListener("click", () => { fbFilter = state.feedback.some((f) => !f.read) ? "unread" : "all"; renderFeedback(); $("dlg-feedback").showModal(); });
 
-/* Contraseña */
 $("btn-password").addEventListener("click", () => { $("password-form").reset(); $("password-error").textContent = ""; $("dlg-password").showModal(); });
 $("password-form").addEventListener("submit", async (ev) => {
   ev.preventDefault();
@@ -564,7 +543,6 @@ $("password-form").addEventListener("submit", async (ev) => {
   catch (e) { err.textContent = e.message; }
 });
 
-/* ---------------------------- Sesión ---------------------------- */
 $("login-form").addEventListener("submit", async (ev) => {
   ev.preventDefault();
   const f = ev.target, err = $("login-error"), btn = f.querySelector("button");
@@ -576,7 +554,6 @@ $("login-form").addEventListener("submit", async (ev) => {
   finally { btn.disabled = false; }
 });
 $("btn-logout").addEventListener("click", () => state.be.signOut());
-// Vuelve a pintar cada 5 minutos para que las tareas pasen a "vencidas" sin recargar.
 setInterval(render, 5 * 60 * 1000);
 $("q").addEventListener("input", (e) => { state.q = e.target.value.trim().toLowerCase(); render(); });
 
