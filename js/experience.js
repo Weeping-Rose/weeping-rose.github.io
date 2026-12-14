@@ -1,0 +1,483 @@
+/* Weeping Rose · capa interactiva de la web
+   - Portada: la basílica a oscuras; el puntero es la linterna. Polvo en suspensión.
+   - Apariciones al hacer scroll.
+   - Puertas de la basílica delante de la portada: se abren despacio con un clic (o con scroll).
+   - Reglas: filas grandes; el vídeo sigue al cursor.
+   - Leyenda: un tallo con espinas crece mientras lees y las rosas florecen.
+   - Galería: el scroll vertical desplaza las capturas en horizontal.
+   - Títulos que suben palabra a palabra y botones magnéticos. */
+(function () {
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var canHover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
+
+  /* ---------- Hero flashlight ---------- */
+  var hero = document.getElementById("hero");
+  if (hero) {
+    var target = { x: 0.68, y: 0.42 }, pos = { x: 0.68, y: 0.42 }, radius = 260, lit = false, t0 = performance.now();
+    function setVars() {
+      hero.style.setProperty("--lx", (pos.x * 100).toFixed(2) + "%");
+      hero.style.setProperty("--ly", (pos.y * 100).toFixed(2) + "%");
+      hero.style.setProperty("--lr", radius.toFixed(0) + "px");
+    }
+    hero.addEventListener("pointermove", function (e) {
+      var r = hero.getBoundingClientRect();
+      target.x = (e.clientX - r.left) / r.width; target.y = (e.clientY - r.top) / r.height;
+      if (!lit) { lit = true; hero.classList.add("is-lit"); }
+    });
+    hero.addEventListener("pointerleave", function () { lit = false; });
+    // Clic mantenido: la linterna se abre más.
+    hero.addEventListener("pointerdown", function () { hero.dataset.boost = "1"; });
+    window.addEventListener("pointerup", function () { delete hero.dataset.boost; });
+
+    // Polvo en suspensión, más visible cerca de la luz.
+    var cv = hero.querySelector(".hero__dust"), ctx = cv && cv.getContext("2d"), motes = [], W = 0, H = 0, dpr = 1;
+    function resize() {
+      if (!cv) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = hero.clientWidth; H = hero.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(140, W * H / 9000));
+      motes = [];
+      for (var i = 0; i < n; i++) motes.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.6 + 0.3, vx: (Math.random() - 0.5) * 0.12, vy: -Math.random() * 0.18 - 0.02, p: Math.random() * 6.28 });
+    }
+    var visible = true;
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(hero);
+
+    function frame(now) {
+      requestAnimationFrame(frame);
+      if (!visible) return;
+      var k = reduce ? 1 : 0.12;
+      if (!lit && canHover) {
+        // Sin puntero: la luz vaga despacio, como alguien buscando.
+        var t = (now - t0) / 1000;
+        target.x = 0.62 + Math.sin(t * 0.35) * 0.16; target.y = 0.42 + Math.sin(t * 0.53) * 0.12;
+        k = 0.03;
+      } else if (!canHover) {
+        var t2 = (now - t0) / 1000;
+        target.x = 0.55 + Math.sin(t2 * 0.3) * 0.22; target.y = 0.38 + Math.sin(t2 * 0.47) * 0.14;
+        k = 0.03;
+      }
+      pos.x += (target.x - pos.x) * k; pos.y += (target.y - pos.y) * k;
+      var want = hero.dataset.boost ? 420 : (canHover ? 260 : 300);
+      // Parpadeo leve, como una linterna vieja.
+      var flicker = reduce ? 0 : (Math.random() < 0.02 ? -40 : 0);
+      radius += (want + flicker - radius) * 0.15;
+      setVars();
+      if (!ctx || reduce) return;
+      ctx.clearRect(0, 0, W, H);
+      var lx = pos.x * W, ly = pos.y * H;
+      for (var i = 0; i < motes.length; i++) {
+        var m = motes[i];
+        m.p += 0.01; m.x += m.vx + Math.sin(m.p) * 0.05; m.y += m.vy;
+        if (m.y < -4) { m.y = H + 4; m.x = Math.random() * W; }
+        if (m.x < -4) m.x = W + 4; if (m.x > W + 4) m.x = -4;
+        var d = Math.hypot(m.x - lx, m.y - ly), a = Math.max(0, 1 - d / (radius * 1.1));
+        if (a <= 0.02) continue;
+        ctx.fillStyle = "rgba(255,226,190," + (a * 0.75).toFixed(3) + ")";
+        ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 6.283); ctx.fill();
+      }
+    }
+    resize(); window.addEventListener("resize", resize);
+    setVars(); requestAnimationFrame(frame);
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  var items = document.querySelectorAll(".reveal, .thorn__chapter");
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+    }, { threshold: 0.2, rootMargin: "0px 0px -8% 0px" });
+    items.forEach(function (el) { io.observe(el); });
+  } else items.forEach(function (el) { el.classList.add("is-in"); });
+
+  /* ---------- Rules: the video follows your cursor over each row ---------- */
+  var rules = document.getElementById("rules"), peek = document.getElementById("peek");
+  if (rules && peek && canHover && window.innerWidth > 860) {
+    var pv = peek.querySelector("video");
+    var px = 0, py = 0, tx = 0, ty = 0, vx = 0, peekOn = false, raf = 0;
+    function peekFrame() {
+      var nx = px + (tx - px) * 0.14, ny = py + (ty - py) * 0.14;
+      vx = vx * 0.8 + (nx - px) * 0.2; px = nx; py = ny;
+      var rot = Math.max(-12, Math.min(12, vx * 0.9));
+      peek.style.transform = "translate3d(" + (px - 10).toFixed(1) + "px," + (py - 150).toFixed(1) + "px,0) rotate(" + rot.toFixed(2) + "deg)";
+      raf = peekOn || Math.abs(tx - px) > 0.5 ? requestAnimationFrame(peekFrame) : 0;
+    }
+    rules.querySelectorAll(".rule").forEach(function (rule) {
+      rule.addEventListener("pointerenter", function (e) {
+        if (!peekOn) { px = tx = e.clientX + 40; py = ty = e.clientY; }
+        peekOn = true; peek.classList.add("is-on");
+        var src = rule.getAttribute("data-video");
+        if (pv.getAttribute("src") !== src) { pv.setAttribute("src", src); }
+        if (!reduce) { var pr = pv.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        if (!raf) raf = requestAnimationFrame(peekFrame);
+      });
+      rule.addEventListener("pointermove", function (e) { tx = e.clientX + 40; ty = e.clientY; });
+    });
+    rules.addEventListener("pointerleave", function () { peekOn = false; peek.classList.remove("is-on"); pv.pause(); });
+  } else if (rules && "IntersectionObserver" in window) {
+    rules.querySelectorAll(".rule__inline").forEach(function (v) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting && !reduce) { v.preload = "auto"; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else v.pause();
+        });
+      }, { threshold: 0.6 }).observe(v);
+    });
+  }
+
+  /* ---------- Legend: a thorny vine grows as you read; roses bloom ---------- */
+  var thorn = document.querySelector(".thorn"), vine = thorn && thorn.querySelector(".vine");
+  if (thorn && vine) {
+    var NS = "http://www.w3.org/2000/svg", stem = null, stemLen = 0, leaves = [];
+    function mk(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+    function build() {
+      var w = vine.parentNode.clientWidth, h = thorn.clientHeight, cx = w * 0.45;
+      vine.textContent = ""; leaves = [];
+      vine.setAttribute("viewBox", "0 0 " + w + " " + h);
+      var defs = mk("defs", {});
+      function lin(id, stops, x2, y2) {
+        var g = mk("linearGradient", { id: id, x1: "0", y1: "0", x2: x2 || "0", y2: y2 || "1" });
+        stops.forEach(function (st) { g.appendChild(mk("stop", { offset: st[0], "stop-color": st[1] })); });
+        defs.appendChild(g);
+      }
+      lin("thornR", [["0", "#2a050b"], ["0.55", "#7d1a29"], ["1", "#e6b3b0"]], "1", "0");
+      lin("thornL", [["0", "#e6b3b0"], ["0.45", "#7d1a29"], ["1", "#2a050b"]], "1", "0");
+      lin("leafGrad", [["0", "#4f7a3c"], ["0.5", "#2c4a22"], ["1", "#142410"]], "1", "1");
+      vine.appendChild(defs);
+      // Tallo con volumen: base oscura, cuerpo granate y un brillo fino a un lado.
+      var d = "M" + cx + " 0", step = 80, amp = Math.min(8, w * 0.12), pts = [];
+      for (var y = 0, i = 0; y < h; y += step, i++) {
+        var x2 = cx + (i % 2 ? -amp : amp), y2 = Math.min(h, y + step);
+        d += " Q" + x2 + " " + (y + step / 2) + " " + cx + " " + y2;
+        pts.push({ x: x2, y: y + step / 2, side: i % 2 ? -1 : 1 });
+      }
+      var layers = [["vine__stem vine__stem--base", 0], ["vine__stem vine__stem--body", 0], ["vine__stem vine__stem--shine", -1.2]];
+      var stems = layers.map(function (l) { var e = mk("path", { d: d, "class": l[0], transform: "translate(" + l[1] + ",0)" }); vine.appendChild(e); return e; });
+      stem = stems[0];
+      stemLen = stem.getTotalLength();
+      stems.forEach(function (e) { e.style.strokeDasharray = stemLen; e.style.strokeDashoffset = stemLen; });
+      stem.others = stems;
+      // Espinas largas y curvas, con la punta clara como en el dibujo.
+      for (var ty = 22, n = 0; ty < h - 10; ty += 30, n++) {
+        var pt = stem.getPointAtLength(Math.min(stemLen, ty * stemLen / h)), side = n % 2 ? -1 : 1, len = 13 + (n * 5) % 8;
+        var tx = pt.x + side * 2.2, curl = (n % 3) - 1;
+        var th = mk("path", { "class": "vine__thorn grow", fill: side > 0 ? "url(#thornR)" : "url(#thornL)",
+          d: "M" + tx + "," + (pt.y - 4) + " Q" + (tx + side * len * 0.55) + "," + (pt.y - 4.5 + curl) + " " + (tx + side * len) + "," + (pt.y - len * 0.7 + curl * 2) + " Q" + (tx + side * len * 0.5) + "," + (pt.y + 0.8) + " " + tx + "," + (pt.y + 4) + " Z" });
+        th.dataset.y = pt.y; vine.appendChild(th); leaves.push(th);
+        // Espinita pequeña intercalada.
+        if (n % 2 === 0) {
+          var pt2 = stem.getPointAtLength(Math.min(stemLen, (ty + 15) * stemLen / h)), s2 = -side;
+          var t2 = mk("path", { "class": "vine__thorn grow", fill: s2 > 0 ? "url(#thornR)" : "url(#thornL)", d: "M" + (pt2.x + s2 * 2) + "," + (pt2.y - 2) + " L" + (pt2.x + s2 * 7) + "," + (pt2.y - 6) + " L" + (pt2.x + s2 * 2) + "," + (pt2.y + 2) + " Z" });
+          t2.dataset.y = pt2.y; vine.appendChild(t2); leaves.push(t2);
+        }
+      }
+      // Hojas dentadas con nervio central y nervios laterales.
+      pts.forEach(function (p, k) {
+        if (k % 2) return;
+        var side = -p.side, bx = cx - p.side * 2, by = p.y + 22, L = 32, Wd = 10, ang = side > 0 ? -30 : -150;
+        var outline = [];
+        for (var j = 0; j <= 16; j++) { var t = j / 16; outline.push([t * L, -Math.sin(Math.PI * Math.pow(t, 0.8)) * Wd * (j % 2 ? 0.8 : 1)]); }
+        for (var j2 = 16; j2 >= 0; j2--) { var t2b = j2 / 16; outline.push([t2b * L, Math.sin(Math.PI * Math.pow(t2b, 0.8)) * Wd * (j2 % 2 ? 0.8 : 1)]); }
+        var g2 = mk("g", { transform: "translate(" + bx + "," + by + ") rotate(" + ang + ")" });
+        var stalk = mk("path", { "class": "vine__vein grow", d: "M-6,0 L2,0", stroke: "#4a0d18" });
+        var leaf = mk("path", { "class": "vine__leaf grow", d: "M" + outline.map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" L") + " Z", fill: "url(#leafGrad)" });
+        var veins = "M1,0 L" + (L - 3) + ",0";
+        for (var v = 1; v <= 4; v++) { var vx = v * L / 5.5; veins += " M" + vx + ",0 L" + (vx + 5) + "," + (-Wd * 0.6) + " M" + vx + ",0 L" + (vx + 5) + "," + (Wd * 0.6); }
+        var vein = mk("path", { "class": "vine__vein grow", d: veins });
+        [stalk, leaf, vein].forEach(function (e) { e.dataset.y = by; g2.appendChild(e); leaves.push(e); });
+        vine.appendChild(g2);
+      });
+      update();
+    }
+    var chapters = thorn.querySelectorAll(".thorn__chapter");
+    // Parte el texto de cada capítulo en palabras para revelarlo poco a poco.
+    chapters.forEach(function (c) {
+      var body = c.querySelector("p:last-of-type");
+      if (!body) return;
+      body.classList.add("scrub");
+      body.querySelectorAll("span[lang]").forEach(function (part) {
+        var words = part.textContent.trim().split(/\s+/);
+        part.textContent = "";
+        part.style.setProperty("--n", words.length);
+        words.forEach(function (w, i) {
+          var sp = document.createElement("span"); sp.className = "sw"; sp.textContent = w; sp.style.setProperty("--i", i);
+          part.appendChild(sp); if (i < words.length - 1) part.appendChild(document.createTextNode(" "));
+        });
+      });
+    });
+    var ticking = false;
+    function update() {
+      ticking = false;
+      if (!stem) return;
+      var r = thorn.getBoundingClientRect(), vh = window.innerHeight;
+      var g = reduce ? 1 : Math.max(0, Math.min(1, (vh * 0.72 - r.top) / r.height));
+      (stem.others || [stem]).forEach(function (e) { e.style.strokeDashoffset = (stemLen * (1 - g)).toFixed(1); });
+      var reach = g * r.height;
+      leaves.forEach(function (l) { l.classList.toggle("is-on", Number(l.dataset.y) < reach); });
+      // Cada capítulo avanza con el scroll: la rosa crece y el texto se va revelando.
+      chapters.forEach(function (c) {
+        var cr = c.getBoundingClientRect();
+        var q = reduce ? 1 : Math.max(0, Math.min(1, (vh * 0.9 - cr.top) / (vh * 0.55)));
+        c.style.setProperty("--q", q.toFixed(3));
+      });
+    }
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(build, 150); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else build();
+    build();
+
+    // Al florecer una rosa caen unos pétalos sobre su imagen (una sola vez).
+    if ("IntersectionObserver" in window && !reduce) {
+      var po = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          po.unobserve(e.target);
+          var box = e.target.querySelector(".thorn__petals");
+          if (!box) return;
+          for (var i = 0; i < 7; i++) {
+            var pt = document.createElement("span");
+            pt.className = "petal";
+            pt.style.left = (10 + Math.random() * 80) + "%";
+            pt.style.setProperty("--dx", (Math.random() * 80 - 40).toFixed(0) + "px");
+            pt.style.setProperty("--rot", (Math.random() * 500 - 250).toFixed(0) + "deg");
+            pt.style.animationDelay = (0.6 + Math.random() * 1.4).toFixed(2) + "s";
+            box.appendChild(pt);
+          }
+          setTimeout(function () { box.textContent = ""; }, 6000);
+        });
+      }, { threshold: 0.35 });
+      thorn.querySelectorAll(".thorn__chapter").forEach(function (c) { po.observe(c); });
+    }
+  }
+
+  /* ---------- Gallery: vertical scroll drives a horizontal track ---------- */
+  var hs = document.getElementById("hscroll"), track = document.getElementById("track");
+  var wide = window.matchMedia("(hover: hover) and (min-width: 861px)");
+  if (hs && track) {
+    var shots = track.querySelectorAll(".shot"), dist = 0, hsTick = false;
+    function hsSize() {
+      if (!wide.matches || reduce) { hs.style.height = ""; track.style.transform = ""; return; }
+      dist = Math.max(0, track.scrollWidth - window.innerWidth);
+      hs.style.height = (window.innerHeight + dist) + "px";
+      hsUpdate();
+    }
+    function hsUpdate() {
+      hsTick = false;
+      if (!wide.matches || reduce) return;
+      var r = hs.getBoundingClientRect(), p = Math.max(0, Math.min(1, -r.top / Math.max(1, dist)));
+      track.style.transform = "translate3d(" + (-p * dist).toFixed(1) + "px,0,0)";
+      var vw = window.innerWidth;
+      shots.forEach(function (sh) {
+        var b = sh.getBoundingClientRect(), c = (b.left + b.width / 2 - vw / 2) / vw; // -1..1
+        sh.style.setProperty("--par", (c * -40).toFixed(1) + "px");
+        sh.style.setProperty("--ry", (c * -10).toFixed(2) + "deg");
+      });
+    }
+    window.addEventListener("scroll", function () { if (!hsTick) { hsTick = true; requestAnimationFrame(hsUpdate); } }, { passive: true });
+    window.addEventListener("resize", hsSize);
+    window.addEventListener("load", hsSize);
+    hsSize();
+    // Linterna: solo se ve lo que ilumina el cursor (con un leve parpadeo).
+    shots.forEach(function (sh) {
+      sh.addEventListener("pointermove", function (e) {
+        var b = sh.getBoundingClientRect();
+        sh.style.setProperty("--sx", (e.clientX - b.left) + "px");
+        sh.style.setProperty("--sy", (e.clientY - b.top) + "px");
+        sh.style.setProperty("--sr", (Math.random() < 0.04 ? 150 : 175) + "px");
+      });
+      sh.addEventListener("pointerleave", function () { sh.style.removeProperty("--sx"); sh.style.removeProperty("--sy"); });
+    });
+  }
+
+  /* ---------- Headings rise word by word ---------- */
+  var heads = document.querySelectorAll(".section h2");
+  if (!reduce && "IntersectionObserver" in window) {
+    var hio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); hio.unobserve(e.target); } });
+    }, { threshold: 0.4 });
+    heads.forEach(function (h) {
+      var parts = h.querySelectorAll("span[lang]");
+      (parts.length ? parts : [h]).forEach(function (part) {
+        var words = part.textContent.trim().split(/\s+/);
+        part.textContent = "";
+        words.forEach(function (w, i) {
+          var o = document.createElement("span"); o.className = "w";
+          var inner = document.createElement("i"); inner.textContent = w; inner.style.setProperty("--i", i);
+          o.appendChild(inner); part.appendChild(o);
+          if (i < words.length - 1) part.appendChild(document.createTextNode(" "));
+        });
+      });
+      h.classList.add("split");
+      hio.observe(h);
+    });
+  }
+
+  /* ---------- Magnetic buttons ---------- */
+  if (canHover && !reduce) {
+    document.querySelectorAll(".btn").forEach(function (b) {
+      b.classList.add("is-mag");
+      b.addEventListener("pointermove", function (e) {
+        var r = b.getBoundingClientRect();
+        var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        b.style.transform = "translate(" + (dx * 0.22).toFixed(1) + "px," + (dy * 0.3).toFixed(1) + "px)";
+      });
+      b.addEventListener("pointerleave", function () { b.style.transform = ""; });
+    });
+  }
+
+  /* ---------- The basilica doors: click (or scroll) to open them, slowly ---------- */
+  var gate = document.getElementById("gate"), doors = document.getElementById("doors");
+  if (gate && doors && !reduce) {
+    var gp = 0, gTick = false, anim = 0;
+    function ease(t) { return 1 - (1 - t) * (1 - t); }
+    function gateUpdate() {
+      gTick = false;
+      var span = Math.max(1, gate.offsetHeight - window.innerHeight);
+      gp = Math.max(0, Math.min(1, window.scrollY / span));
+      // Primero giran las hojas (0–65 %), después atraviesas el umbral (50–100 %).
+      var open = Math.min(1, gp / 0.65), zoom = Math.max(0, (gp - 0.5) / 0.5);
+      doors.style.setProperty("--o", open.toFixed(4));
+      doors.style.setProperty("--z", zoom.toFixed(4));
+      hero.style.setProperty("--gp", gp.toFixed(4));
+      doors.classList.toggle("is-gone", gp >= 0.999);
+      document.documentElement.classList.toggle("gate-closed", gp < 0.9 && !doors.classList.contains("is-gone"));
+    }
+    window.addEventListener("scroll", function () { if (!gTick) { gTick = true; requestAnimationFrame(gateUpdate); } }, { passive: true });
+    window.addEventListener("resize", gateUpdate);
+    gateUpdate();
+    if (location.hash && location.hash !== "#top" && location.hash !== "#hero") { doors.classList.add("is-gone"); document.documentElement.classList.remove("gate-closed"); }
+
+    doors.addEventListener("pointermove", function (e) {
+      doors.style.setProperty("--tx", (e.clientX / window.innerWidth - 0.5).toFixed(3));
+      doors.style.setProperty("--ty", (e.clientY / window.innerHeight - 0.5).toFixed(3));
+    });
+    // Un clic abre las puertas despacio (unos 4 s) desplazando la página.
+    doors.addEventListener("click", function () {
+      if (anim) return;
+      var from = window.scrollY, to = gate.offsetHeight - window.innerHeight, dur = 4200, t0 = performance.now();
+      var html = document.documentElement, prev = html.style.scrollBehavior;
+      html.style.scrollBehavior = "auto";
+      function step(now) {
+        var t = Math.min(1, (now - t0) / dur);
+        window.scrollTo(0, from + (to - from) * ease(t));
+        if (t < 1) anim = requestAnimationFrame(step); else { anim = 0; html.style.scrollBehavior = prev; }
+      }
+      anim = requestAnimationFrame(step);
+    });
+    // Si el usuario toca la rueda durante la animación, se la devolvemos.
+    window.addEventListener("wheel", function () { if (anim) { cancelAnimationFrame(anim); anim = 0; document.documentElement.style.scrollBehavior = ""; } }, { passive: true });
+  }
+  /* ---------- Field notebook: drag the polaroids, click to look closer ---------- */
+  var book = document.getElementById("notebook"), lb = document.querySelector(".lightbox");
+  if (book) {
+    var z = 10;
+    function openPhoto(pol) {
+      if (!lb || typeof lb.showModal !== "function") { window.open(pol.getAttribute("data-full"), "_blank"); return; }
+      var img = lb.querySelector("img"), cr = lb.querySelector(".lightbox__credit");
+      img.src = pol.getAttribute("data-full"); img.alt = pol.querySelector("img").alt;
+      cr.textContent = pol.getAttribute("data-credit") + " · Wikimedia Commons"; cr.hidden = false;
+      lb.showModal();
+    }
+    if (lb) lb.addEventListener("close", function () { var cr = lb.querySelector(".lightbox__credit"); if (cr) cr.hidden = true; });
+    book.querySelectorAll(".polaroid").forEach(function (pol) {
+      var dx = 0, dy = 0, sx = 0, sy = 0, moved = false, down = false;
+      pol.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPhoto(pol); } });
+      pol.addEventListener("pointerdown", function (e) {
+        if (!canHover) return; // en táctil, tocar abre la foto
+        down = true; moved = false; sx = e.clientX - dx; sy = e.clientY - dy;
+        pol.setPointerCapture(e.pointerId); pol.style.zIndex = ++z;
+      });
+      pol.addEventListener("pointermove", function (e) {
+        if (!down) return;
+        var nx = e.clientX - sx, ny = e.clientY - sy;
+        if (!moved && Math.hypot(nx - dx, ny - dy) < 4) return;
+        moved = true; pol.classList.add("is-drag");
+        dx = nx; dy = ny;
+        pol.style.setProperty("--dx", dx + "px"); pol.style.setProperty("--dy", dy + "px");
+      });
+      pol.addEventListener("pointerup", function () { if (!down) return; down = false; pol.classList.remove("is-drag"); if (!moved) openPhoto(pol); });
+      pol.addEventListener("click", function () { if (!canHover) openPhoto(pol); });
+    });
+  }
+  /* ---------- Behind the game: deal the cards, tilt with the cursor, flip on click ---------- */
+  var deck = document.getElementById("deck");
+  if (deck) {
+    var cards = deck.querySelectorAll(".card");
+    // Antes de repartir, todas las cartas están apiladas en el centro.
+    function stack() {
+      var d = deck.getBoundingClientRect(), cx = d.left + d.width / 2, cy = d.top + d.height / 2;
+      cards.forEach(function (c, i) {
+        var r = c.getBoundingClientRect();
+        c.style.setProperty("--fx", (cx - (r.left + r.width / 2)).toFixed(0) + "px");
+        c.style.setProperty("--fy", (cy - (r.top + r.height / 2) + 60).toFixed(0) + "px");
+        c.style.setProperty("--fr", ((i % 2 ? 1 : -1) * (6 + i * 3)) + "deg");
+        c.style.setProperty("--n", i);
+      });
+    }
+    if (reduce || !("IntersectionObserver" in window)) deck.classList.add("is-dealt");
+    else {
+      stack();
+      new IntersectionObserver(function (es, ob) {
+        if (es[0].isIntersecting) { deck.classList.add("is-dealt"); ob.disconnect(); }
+      }, { threshold: 0.25 }).observe(deck);
+    }
+    cards.forEach(function (c) {
+      var btn = c.querySelector(".card__inner");
+      // Las cartas con enlace se dan la vuelta al pasar el ratón y abren el perfil al hacer clic.
+      // En táctil, el primer toque las voltea y el segundo abre el enlace.
+      btn.addEventListener("click", function (e) {
+        var isLink = btn.tagName === "A";
+        if (isLink && canHover) return;
+        if (isLink && c.classList.contains("is-flipped")) return;
+        if (isLink) e.preventDefault();
+        var on = c.classList.toggle("is-flipped");
+        if (!isLink) btn.setAttribute("aria-pressed", String(on));
+      });
+      if (!canHover || reduce) return;
+      c.addEventListener("pointermove", function (e) {
+        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.classList.add("is-tilting");
+        c.style.setProperty("--ry", ((x - 0.5) * 16).toFixed(2) + "deg");
+        c.style.setProperty("--rx", ((0.5 - y) * 12).toFixed(2) + "deg");
+        c.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
+        c.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
+      });
+      c.addEventListener("pointerleave", function () {
+        c.classList.remove("is-tilting");
+        c.style.setProperty("--ry", "0deg"); c.style.setProperty("--rx", "0deg");
+      });
+    });
+  }
+  /* ---------- Steam CTA: votive candles that light and go out ---------- */
+  var cta = document.getElementById("cta"), candles = document.querySelectorAll(".candle");
+  if (cta && candles.length) {
+    function count() {
+      var lit = cta.querySelectorAll(".candle.is-lit").length;
+      cta.style.setProperty("--lit", (lit / candles.length).toFixed(3));
+      cta.classList.toggle("is-all", lit === candles.length);
+    }
+    function toggle(c) {
+      var now = Date.now();
+      if (c._t && now - c._t < 600) return; // evita parpadeos al rozar
+      c._t = now;
+      var on = !c.classList.contains("is-lit");
+      c.classList.toggle("is-lit", on);
+      c.classList.remove("is-out");
+      if (!on) { void c.offsetWidth; c.classList.add("is-out"); }
+      count();
+    }
+    candles.forEach(function (c) {
+      c.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") toggle(c); });
+      c.addEventListener("click", function () { toggle(c); });
+    });
+    // Algunas ya están encendidas, como en cualquier iglesia; de vez en cuando una se apaga sola y otra se enciende.
+    candles.forEach(function (c) { if (Math.random() < 0.35) c.classList.add("is-lit"); });
+    count();
+    if (!reduce) setInterval(function () {
+      var c = candles[Math.floor(Math.random() * candles.length)];
+      if (document.hidden) return;
+      toggle(c);
+    }, 2600);
+  }
+})();

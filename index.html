@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weeping Rose — First-person psychological horror</title>
+  <meta name="description" content="Weeping Rose is a first-person psychological horror game set in a forgotten Visigothic basilica. You can't be seen, but every step can be heard. Wishlist on Steam.">
+  <meta name="theme-color" content="#0d0508">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Weeping Rose — You can't be seen. But you can be heard.">
+  <meta property="og:description" content="First-person psychological horror set in a forgotten Visigothic basilica. A blind predator that hunts by sound and learns from every move you make.">
+  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/cinzel-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=39">
+  <link rel="stylesheet" href="css/experience.css?v=39">
+</head>
+<body>
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="es">Saltar al contenido</span></a>
+
+  <header class="nav" id="top">
+    <a class="nav__brand" href="#top" aria-label="Weeping Rose">
+      <img src="assets/img/rose.png" alt="" width="36" height="36">
+      <span>Weeping Rose</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#game"><span lang="en">The game</span><span lang="es">El juego</span></a>
+      <a href="#legend"><span lang="en">The legend</span><span lang="es">La leyenda</span></a>
+      <a href="#place"><span lang="en">The place</span><span lang="es">El lugar</span></a>
+      <a href="#gallery"><span lang="en">Gallery</span><span lang="es">Galería</span></a>
+      <a href="#community"><span lang="en">Community</span><span lang="es">Comunidad</span></a>
+      <a href="#events"><span lang="en">Events</span><span lang="es">Eventos</span></a>
+      <a href="#press"><span lang="en">Press</span><span lang="es">Prensa</span></a>
+    </nav>
+    <div class="nav__actions">
+      <button class="lang-toggle" type="button" aria-label="Cambiar a español / Switch to English">
+        <span class="lang-toggle__opt" data-for="en">EN</span><span aria-hidden="true">/</span><span class="lang-toggle__opt" data-for="es">ES</span>
+      </button>
+      <a class="btn btn--small" href="https://store.steampowered.com/app/5778070/" target="_blank" rel="noopener">Wishlist</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO: the basilica in darkness; the pointer is your flashlight -->
+    <div class="gate" id="gate">
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__dark" aria-hidden="true"></div>
+      <canvas class="hero__dust" aria-hidden="true"></canvas>
+      <div class="hero__inner">
+        <h1 id="hero-title" class="visually-hidden">Weeping Rose</h1>
+        <img class="hero__logo" src="assets/img/logo.png" alt="Weeping Rose" width="1000" height="428">
+        <p class="hero__tagline">
+          <span lang="en">You can't be seen.<br><em>But you can be heard.</em></span>
+          <span lang="es">No puede verte.<br><em>Pero te oye.</em></span>
+        </p>
+        <p class="hero__sub">
+          <span lang="en">First-person psychological horror · PC (Windows &amp; Linux) · Coming soon to Steam</span>
+          <span lang="es">Terror psicológico en primera persona · PC (Windows y Linux) · Próximamente en Steam</span>
+        </p>
+        <div class="hero__ctas">
+          <a class="btn" href="https://store.steampowered.com/app/5778070/" target="_blank" rel="noopener">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 2a10 10 0 0 0-9.96 9.17l5.35 2.21a2.83 2.83 0 0 1 1.6-.49l2.39-3.46v-.05a3.79 3.79 0 1 1 3.79 3.79h-.09l-3.4 2.43v.13a2.84 2.84 0 0 1-5.63.56L2.2 14.7A10 10 0 1 0 12 2Zm-4.72 15.2-1.23-.51a2.13 2.13 0 1 0 1.17-2.93l1.27.53a1.57 1.57 0 1 1-1.21 2.91Zm9.4-7.72a2.53 2.53 0 1 0-2.53 2.53 2.53 2.53 0 0 0 2.53-2.53Zm-4.42 0a1.9 1.9 0 1 1 1.9 1.9 1.9 1.9 0 0 1-1.9-1.9Z"/></svg>
+            <span lang="en">Wishlist on Steam</span><span lang="es">Añadir a la lista de deseados</span>
+          </a>
+          <a class="btn btn--ghost" href="#legend">
+            <span lang="en">Hear the legend</span><span lang="es">Escucha la leyenda</span>
+          </a>
+        </div>
+      </div>
+      <a class="hero__scroll" href="#game" aria-label="Scroll"><span></span></a>
+      <!-- The basilica doors: click (or scroll) to open them -->
+      <div class="doors" id="doors" aria-hidden="true">
+        <div class="gate__scene" id="gate-scene">
+          <div class="gate__light"></div>
+          <img class="gate__leaf gate__leaf--l" src="assets/img/door-l.webp" alt="" width="250" height="904">
+          <img class="gate__leaf gate__leaf--r" src="assets/img/door-r.webp" alt="" width="250" height="904">
+          <img class="gate__wall" src="assets/img/gate-wall.webp" alt="" width="1536" height="1152">
+          <div class="gate__shade"></div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- AWARD BAND -->
+    <section class="band" aria-label="Awards">
+      <div class="band__item">
+        <img src="assets/img/award-en.png" alt="First Prize – Match in Games 2026" lang="en" width="700" height="350">
+        <img src="assets/img/award-es.png" alt="Primer premio – Match in Games 2026" lang="es" width="700" height="350">
+      </div>
+      <div class="band__text">
+        <p class="band__title">
+          <span lang="en">First Prize · Match in Games 2026</span>
+          <span lang="es">Primer premio · Match in Games 2026</span>
+        </p>
+        <p>
+          <span lang="en">UDIT, Madrid. Then shown at BIG Conference Bilbao 2026: almost 50 runs in two days, and nearly two out of three players made it to the end of the demo.</span>
+          <span lang="es">UDIT, Madrid. Después, en la BIG Conference de Bilbao 2026: casi 50 partidas en dos días, y casi dos de cada tres jugadores llegaron al final de la demo.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about" id="game" aria-labelledby="game-title">
+      <div class="container about__grid">
+        <div class="about__text reveal">
+          <p class="eyebrow"><span lang="en">The game</span><span lang="es">El juego</span></p>
+          <h2 id="game-title">
+            <span lang="en">You play as Jimena, a hiker who enters an abandoned church and awakens what was sealed beneath it.</span>
+            <span lang="es">Juegas como Jimena, una excursionista que entra en una iglesia abandonada y despierta lo que estaba sellado bajo ella.</span>
+          </h2>
+          <div lang="en">
+            <p>Weeping Rose is a first-person psychological horror game set in an abandoned Visigothic basilica in the middle of the Extremaduran meadow.</p>
+            <p>You are Jimena. You came looking for a quiet place among the stones. Something called you from within. Something made you break the seal. Now Lucía, daughter of the goddess Ataecina, imprisoned beneath the church for seven centuries, walks its halls once more.</p>
+            <p>Lucía can't see. But every step, every door, every held breath reaches her. And nobody knows these walls better.</p>
+          </div>
+          <div lang="es">
+            <p>Weeping Rose es un juego de terror psicológico en primera persona ambientado en una basílica visigoda abandonada en mitad de la dehesa extremeña.</p>
+            <p>Eres Jimena. Llegaste buscando un lugar tranquilo entre las piedras. Algo te llamó desde dentro. Algo te hizo romper el sello. Ahora Lucía, la hija de la diosa Ataecina, encerrada bajo la iglesia durante siete siglos, vuelve a recorrer sus pasillos.</p>
+            <p>No puede verte. Pero te oye: cada paso, cada puerta, cada respiración contenida. Y nadie conoce estos muros mejor.</p>
+          </div>
+        </div>
+        <figure class="about__media reveal">
+          <video src="assets/video/virgen.mp4" poster="assets/img/shot-1-thumb.jpg" autoplay muted loop playsinline aria-label="Gameplay: the statue of the Virgin in the sanctuary"></video>
+        </figure>
+      </div>
+    </section>
+
+    <!-- RULES (features as three carved rules) -->
+    <section class="section features" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <p class="eyebrow center"><span lang="en">Rules of the basilica</span><span lang="es">Las reglas de la basílica</span></p>
+        <h2 id="features-title" class="center">
+          <span lang="en">No weapons. Only your wits.</span>
+          <span lang="es">Sin armas. Solo tu ingenio.</span>
+        </h2>
+        <ol class="rules" id="rules">
+          <li class="rule" data-video="assets/video/seestatue.mp4">
+            <span class="rule__num" aria-hidden="true">I</span>
+            <h3 class="rule__title"><span lang="en">Make no sound</span><span lang="es">No hagas ruido</span></h3>
+            <p class="rule__text"><span lang="en">The creature is blind, but it hears everything. Running, slamming a door or knocking something over will draw it to you.</span><span lang="es">La criatura es ciega, pero lo oye todo. Correr, cerrar una puerta de golpe o tirar un objeto la atraerá hacia ti.</span></p>
+            <video class="rule__inline" src="assets/video/seestatue.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+          </li>
+          <li class="rule" data-video="assets/video/hunted.mp4">
+            <span class="rule__num" aria-hidden="true">II</span>
+            <h3 class="rule__title"><span lang="en">Never hide twice in the same place</span><span lang="es">No te escondas dos veces en el mismo sitio</span></h3>
+            <p class="rule__text"><span lang="en">It remembers where you have hidden. A hiding spot that worked once will be the first place it checks next time.</span><span lang="es">Recuerda dónde te has escondido. Un escondite que funcionó una vez será el primer lugar que revise la próxima vez.</span></p>
+            <video class="rule__inline" src="assets/video/hunted.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+          </li>
+          <li class="rule" data-video="assets/video/breakstatue.mp4">
+            <span class="rule__num" aria-hidden="true">III</span>
+            <h3 class="rule__title"><span lang="en">The flashlight is a double-edged sword</span><span lang="es">La linterna es un arma de doble filo</span></h3>
+            <p class="rule__text"><span lang="en">Shining it on the creature drives it back for a moment, but it also reveals your position.</span><span lang="es">Apuntar a la criatura la hace retroceder un momento, pero también revela tu posición.</span></p>
+            <video class="rule__inline" src="assets/video/breakstatue.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+          </li>
+        </ol>
+        <div class="peek" id="peek" aria-hidden="true"><video muted loop playsinline preload="none"></video></div>
+        <ul class="facts">
+          <li><strong><span lang="en">No weapons</span><span lang="es">Sin armas</span></strong><span lang="en">Hide, listen and escape.</span><span lang="es">Escóndete, escucha y escapa.</span></li>
+          <li><strong><span lang="en">No health bar</span><span lang="es">Sin barra de vida</span></strong><span lang="en">If it catches you, the game is over.</span><span lang="es">Si te atrapa, la partida termina.</span></li>
+          <li><strong><span lang="en">From anywhere</span><span lang="es">Desde cualquier sitio</span></strong><span lang="en">It can emerge from walls and ceilings.</span><span lang="es">Puede surgir de paredes y techos.</span></li>
+          <li><strong><span lang="en">Real folklore</span><span lang="es">Folclore real</span></strong><a href="#place"><span lang="en">Inspired by Santa Lucía del Trampal.</span><span lang="es">Inspirado en Santa Lucía del Trampal.</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- LEGEND: a thorn stem grows as you read -->
+    <section class="section legend" id="legend" aria-labelledby="legend-title">
+      <div class="legend__bg" aria-hidden="true"></div>
+      <div class="container legend__inner">
+        <p class="eyebrow center"><span lang="en">The legend</span><span lang="es">La leyenda</span></p>
+        <h2 id="legend-title" class="center">
+          <span lang="en">What happened in Alcuéscar</span>
+          <span lang="es">Lo que pasó en Alcuéscar</span>
+        </h2>
+        <ol class="thorn">
+          <li class="thorn__vine" aria-hidden="true"><svg class="vine" xmlns="http://www.w3.org/2000/svg"></svg></li>
+          <li class="thorn__chapter">
+            <img class="rose" src="assets/img/rose-1.webp" alt="" loading="lazy">
+            <figure class="thorn__img thorn__img--real"><span class="arch"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Paisaje_de_Alcu%C3%A9scar.jpg/960px-Paisaje_de_Alcu%C3%A9scar.jpg" alt="" loading="lazy" width="960" height="640" referrerpolicy="no-referrer"><span class="thorn__petals" aria-hidden="true"></span></span><figcaption><a href="https://commons.wikimedia.org/wiki/File:Paisaje_de_Alcu%C3%A9scar.jpg" target="_blank" rel="noopener">Puertomenesteo</a> · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+            <p class="thorn__when"><span lang="en">Late 13th century</span><span lang="es">Finales del siglo XIII</span></p>
+            <h3><span lang="en">Elvira's pact</span><span lang="es">El pacto de Elvira</span></h3>
+            <p><span lang="en">Beneath the village of Alcuéscar, the cult of Ataecina, goddess of fertility and the underworld, survived in secret. Elvira begged the goddess for a child. She was given a daughter, born blind, with eyes as black as coal.</span><span lang="es">Bajo la aldea de Alcuéscar sobrevivía en secreto el culto a Ataecina, diosa de la fertilidad y del inframundo. Elvira le suplicó un hijo. La diosa le dio una hija, nacida ciega y con los ojos negros como el carbón.</span></p>
+          </li>
+          <li class="thorn__chapter">
+            <img class="rose" src="assets/img/rose-2.webp" alt="" loading="lazy">
+            <figure class="thorn__img"><span class="arch"><img src="assets/img/shot-1-thumb.jpg" alt="" loading="lazy" width="640" height="360"><span class="thorn__petals" aria-hidden="true"></span></span></figure>
+            <p class="thorn__when"><span lang="en">The sacrifice</span><span lang="es">El sacrificio</span></p>
+            <h3><span lang="en">Roses and thorns</span><span lang="es">Rosas y espinas</span></h3>
+            <p><span lang="en">When the father tried to kill the child, Elvira offered her own life in exchange. Roses and thorns burst from her womb and formed a cradle around the girl. The Church turned that image into a saint: Our Lady of the Weeping Roses.</span><span lang="es">Cuando el padre intentó matar a la niña, Elvira ofreció su vida a cambio. De su vientre brotaron rosas y espinas que formaron una cuna alrededor de la niña. La Iglesia convirtió esa imagen en una santa: Santa María de las Rosas Sollozantes.</span></p>
+          </li>
+          <li class="thorn__chapter">
+            <img class="rose" src="assets/img/rose-3.webp" alt="" loading="lazy">
+            <figure class="thorn__img thorn__img--real"><span class="arch"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Francesco_del_Cossa%2C_Saint_Lucy%2C_c._1473-1474%2C_NGA_369.jpg/960px-Francesco_del_Cossa%2C_Saint_Lucy%2C_c._1473-1474%2C_NGA_369.jpg" alt="" loading="lazy" width="960" height="640" referrerpolicy="no-referrer"><span class="thorn__petals" aria-hidden="true"></span></span><figcaption><a href="https://commons.wikimedia.org/wiki/File:Francesco_del_Cossa,_Saint_Lucy,_c._1473-1474,_NGA_369.jpg" target="_blank" rel="noopener">Francesco del Cossa, c. 1473 (National Gallery of Art)</a> · Wikimedia Commons · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 / dominio público</a></figcaption></figure>
+            <p class="thorn__when"><span lang="en">Seven centuries</span><span lang="es">Siete siglos</span></p>
+            <h3><span lang="en">The name that hid her</span><span lang="es">El nombre que la ocultó</span></h3>
+            <p><span lang="en">The girl was sealed beneath the basilica, and the cult of Ataecina was replaced by that of Saint Lucy, patron of the blind and of light. Her name became Lucía.</span><span lang="es">La niña fue sellada bajo la basílica, y el culto a Ataecina se sustituyó por el de Santa Lucía, patrona de los ciegos y de la luz. Su nombre pasó a ser Lucía.</span></p>
+          </li>
+          <li class="thorn__chapter thorn__chapter--now">
+            <img class="rose" src="assets/img/rose-4.webp" alt="" loading="lazy">
+            <figure class="thorn__img thorn__img--real"><span class="arch"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Santa_Luc%C3%ADa_del_Trampal_01%2C_Alcu%C3%A9scar.jpg/960px-Santa_Luc%C3%ADa_del_Trampal_01%2C_Alcu%C3%A9scar.jpg" alt="" loading="lazy" width="960" height="640" referrerpolicy="no-referrer"><span class="thorn__petals" aria-hidden="true"></span></span><figcaption><a href="https://commons.wikimedia.org/wiki/File:Santa_Luc%C3%ADa_del_Trampal_01,_Alcu%C3%A9scar.jpg" target="_blank" rel="noopener">Jesusccastillo</a> · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
+            <p class="thorn__when"><span lang="en">Today</span><span lang="es">Hoy</span></p>
+            <h3><span lang="en">Jimena breaks the seal</span><span lang="es">Jimena rompe el sello</span></h3>
+            <p><span lang="en">While hiking near the church, Jimena finds the entrance to the crypt and goes down. Without knowing it, she breaks the seal. What lies below has not heard a living soul in seven hundred years. Now it hears her.</span><span lang="es">Durante una ruta cerca de la iglesia, Jimena encuentra la entrada a la cripta y baja. Sin saberlo, rompe el sello. Lo que hay abajo lleva setecientos años sin oír a nadie. Ahora la oye a ella.</span></p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PLACE: Jimena's field notebook. Typed text = real facts; red handwriting = fiction -->
+    <section class="section place" id="place" aria-labelledby="place-title">
+      <div class="container">
+        <p class="eyebrow center"><span lang="en">The place is real</span><span lang="es">El lugar existe</span></p>
+        <h2 id="place-title" class="center"><span lang="en">Jimena's field notebook</span><span lang="es">El cuaderno de campo de Jimena</span></h2>
+        <p class="place__lede center"><span lang="en">The typed notes are real history; the red ink is Jimena's.</span><span lang="es">Lo escrito a máquina es historia real; la tinta roja es de Jimena.</span></p>
+        <div class="notebook" id="notebook">
+          <div class="notebook__page notebook__page--l">
+            <p class="typed"><b>Santa Lucía del Trampal</b> · Alcuéscar (Cáceres)</p>
+            <p class="typed"><span lang="en">Visigothic church raised between the 7th and 8th centuries, one of the very few still standing in the south of the peninsula. A monastery stood around it.</span><span lang="es">Iglesia visigoda levantada entre los siglos VII y VIII, una de las pocas que siguen en pie en el sur de la península. A su alrededor hubo un monasterio.</span></p>
+            <p class="typed"><span lang="en">Roman altars dedicated to <b>Ataecina</b>, a Lusitanian goddess linked to the underworld, were found in its walls and surroundings: the Christian church rose over an older sanctuary.</span><span lang="es">En sus muros y alrededores aparecieron aras romanas dedicadas a <b>Ataecina</b>, diosa lusitana ligada al inframundo: la iglesia cristiana se levantó sobre un santuario anterior.</span></p>
+            <p class="typed"><span lang="en"><b>Saint Lucy</b>, patron of the blind and of light. Painters show her holding her own eyes.</span><span lang="es"><b>Santa Lucía</b>, patrona de los ciegos y de la luz. Los pintores la representan sosteniendo sus propios ojos.</span></p>
+            <p class="hand hand--note"><span lang="en">Why would they build a church for the blind on top of a goddess of the dead?</span><span lang="es">¿Por qué levantar una iglesia para los ciegos encima de una diosa de los muertos?</span></p>
+            <p class="hand hand--note hand--late"><span lang="en">I'm going in tonight. Quietly.</span><span lang="es">Esta noche entro. Sin hacer ruido.</span></p>
+          </div>
+          <div class="notebook__page notebook__page--r">
+            <figure class="polaroid ph--print p1" tabindex="0" data-full="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Santa_Luc%C3%ADa_del_Trampal_01%2C_Alcu%C3%A9scar.jpg/960px-Santa_Luc%C3%ADa_del_Trampal_01%2C_Alcu%C3%A9scar.jpg" data-credit="Jesusccastillo · CC BY-SA 4.0">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Santa_Luc%C3%ADa_del_Trampal_01%2C_Alcu%C3%A9scar.jpg/960px-Santa_Luc%C3%ADa_del_Trampal_01%2C_Alcu%C3%A9scar.jpg" alt="The church, from the west" loading="lazy" referrerpolicy="no-referrer" draggable="false">
+              <figcaption class="hand"><span lang="en">The church, from the west</span><span lang="es">La iglesia, desde el oeste</span></figcaption>
+            </figure>
+            <figure class="polaroid ph--polaroid p2" tabindex="0" data-full="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Puerta_septentrional_de_la_Iglesia_de_Santa_Luc%C3%ADa_del_Trampal%2C_Alcu%C3%A9scar.jpg/960px-Puerta_septentrional_de_la_Iglesia_de_Santa_Luc%C3%ADa_del_Trampal%2C_Alcu%C3%A9scar.jpg" data-credit="Jl FilpoC · CC BY 4.0">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Puerta_septentrional_de_la_Iglesia_de_Santa_Luc%C3%ADa_del_Trampal%2C_Alcu%C3%A9scar.jpg/960px-Puerta_septentrional_de_la_Iglesia_de_Santa_Luc%C3%ADa_del_Trampal%2C_Alcu%C3%A9scar.jpg" alt="North door. Locked." loading="lazy" referrerpolicy="no-referrer" draggable="false">
+              <figcaption class="hand"><span lang="en">North door. Locked.</span><span lang="es">Puerta norte. Cerrada.</span></figcaption>
+            </figure>
+            <figure class="polaroid ph--taped p3" tabindex="0" data-full="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Santa_Luc%C3%ADa_del_Trampal_%2814031113285%29.jpg/960px-Santa_Luc%C3%ADa_del_Trampal_%2814031113285%29.jpg" data-credit="Ángel M. Felicísimo · CC BY-SA 2.0">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Santa_Luc%C3%ADa_del_Trampal_%2814031113285%29.jpg/960px-Santa_Luc%C3%ADa_del_Trampal_%2814031113285%29.jpg" alt="Inside. Something below?" loading="lazy" referrerpolicy="no-referrer" draggable="false">
+              <figcaption class="hand"><span lang="en">Inside. Something below?</span><span lang="es">Dentro. ¿Algo debajo?</span></figcaption>
+            </figure>
+            <figure class="polaroid ph--postcard p4" tabindex="0" data-full="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Francesco_del_Cossa%2C_Saint_Lucy%2C_c._1473-1474%2C_NGA_369.jpg/960px-Francesco_del_Cossa%2C_Saint_Lucy%2C_c._1473-1474%2C_NGA_369.jpg" data-credit="Francesco del Cossa, c. 1473 (National Gallery of Art) · CC0 / dominio público">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Francesco_del_Cossa%2C_Saint_Lucy%2C_c._1473-1474%2C_NGA_369.jpg/960px-Francesco_del_Cossa%2C_Saint_Lucy%2C_c._1473-1474%2C_NGA_369.jpg" alt="She holds her eyes." loading="lazy" referrerpolicy="no-referrer" draggable="false">
+              <figcaption class="hand"><span lang="en">She holds her eyes.</span><span lang="es">Sostiene sus ojos.</span></figcaption>
+            </figure>
+            <figure class="polaroid ph--film p5" tabindex="0" data-full="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Paisaje_de_Alcu%C3%A9scar.jpg/960px-Paisaje_de_Alcu%C3%A9scar.jpg" data-credit="Puertomenesteo · CC BY-SA 4.0">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Paisaje_de_Alcu%C3%A9scar.jpg/960px-Paisaje_de_Alcu%C3%A9scar.jpg" alt="Alcuéscar from the hill" loading="lazy" referrerpolicy="no-referrer" draggable="false">
+              <figcaption class="hand"><span lang="en">Alcuéscar from the hill</span><span lang="es">Alcuéscar desde el cerro</span></figcaption>
+            </figure>
+          </div>
+        </div>
+        <details class="credits">
+          <summary><span lang="en">Photo credits</span><span lang="es">Créditos de las fotos</span></summary>
+          <ul>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Santa_Luc%C3%ADa_del_Trampal_01,_Alcu%C3%A9scar.jpg" target="_blank" rel="noopener">Jesusccastillo</a> · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Puerta_septentrional_de_la_Iglesia_de_Santa_Luc%C3%ADa_del_Trampal,_Alcu%C3%A9scar.jpg" target="_blank" rel="noopener">Jl FilpoC</a> · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Santa_Luc%C3%ADa_del_Trampal_(14031113285).jpg" target="_blank" rel="noopener">Ángel M. Felicísimo</a> · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Francesco_del_Cossa,_Saint_Lucy,_c._1473-1474,_NGA_369.jpg" target="_blank" rel="noopener">Francesco del Cossa, c. 1473 (National Gallery of Art)</a> · Wikimedia Commons · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 / dominio público</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Paisaje_de_Alcu%C3%A9scar.jpg" target="_blank" rel="noopener">Puertomenesteo</a> · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+          </ul>
+          <p><span lang="en">Colour and contrast adjusted on this site. Original files on Wikimedia Commons.</span><span lang="es">Color y contraste ajustados en esta web. Archivos originales en Wikimedia Commons.</span></p>
+        </details>
+      </div>
+    </section>
+
+    <!-- GALLERY: screenshots stay dark until your light reaches them -->
+    <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="hscroll" id="hscroll"><div class="hscroll__pin">
+      <div class="container">
+        <p class="eyebrow center"><span lang="en">Gallery</span><span lang="es">Galería</span></p>
+        <h2 id="gallery-title" class="center"><span lang="en">What your flashlight finds</span><span lang="es">Lo que encuentra tu linterna</span></h2>
+        <div class="track" id="track">
+          <button class="shot" type="button" data-full="assets/img/shot-1.jpg"><img src="assets/img/shot-1-thumb.jpg" alt="The Virgin of the Weeping Roses in the sanctuary" loading="lazy" width="640" height="360"></button>
+          <button class="shot" type="button" data-full="assets/img/shot-2.jpg"><img src="assets/img/shot-2-thumb.jpg" alt="Gallery of statues in the basilica" loading="lazy" width="640" height="360"></button>
+          <button class="shot" type="button" data-full="assets/img/shot-3.jpg"><img src="assets/img/shot-3-thumb.jpg" alt="Stone arch lit by a lantern" loading="lazy" width="640" height="360"></button>
+          <button class="shot" type="button" data-full="assets/img/shot-4.jpg"><img src="assets/img/shot-4-thumb.jpg" alt="The creature stalks the player" loading="lazy" width="640" height="360"></button>
+          <button class="shot" type="button" data-full="assets/img/shot-5.jpg"><img src="assets/img/shot-5-thumb.jpg" alt="Fountain in the abandoned courtyard" loading="lazy" width="640" height="360"></button>
+        </div>
+      </div>
+      </div></div>
+    </section>
+
+    <!-- LINKS: STEAM + DOC -->
+    <section class="section links" id="links" aria-labelledby="links-title">
+      <div class="container">
+        <p class="eyebrow center"><span lang="en">Support the game</span><span lang="es">Apoya el juego</span></p>
+        <h2 id="links-title" class="center"><span lang="en">Add it to your wishlist</span><span lang="es">Añádelo a tu lista de deseados</span></h2>
+        <div class="plates">
+          <article class="plate reveal">
+            <img src="assets/img/qr-steam.png" alt="QR code: Wishlist Weeping Rose on Steam" width="300" height="360" loading="lazy">
+            <p><span lang="en">Steam will notify you at launch, and every wishlist helps the game reach more players.</span><span lang="es">Steam te avisará en el lanzamiento, y cada lista de deseados ayuda a que el juego llegue a más gente.</span></p>
+            <a class="btn" href="https://store.steampowered.com/app/5778070/" target="_blank" rel="noopener"><span lang="en">Open Steam</span><span lang="es">Abrir Steam</span></a>
+          </article>
+          <article class="plate reveal">
+            <img src="assets/img/qr-opinion.png" alt="QR code: tell us what you thought of the demo" width="300" height="360" loading="lazy">
+            <p><span lang="en">Played the demo? Tell us what you thought. The form takes two minutes and the team reads every reply.</span><span lang="es">¿Has jugado la demo? Cuéntanos qué te pareció. El formulario lleva dos minutos y el equipo lee todas las respuestas.</span></p>
+            <a class="btn btn--ghost" id="feedback-doc-link" href="#community"><span lang="en">Open the feedback form</span><span lang="es">Abrir el formulario</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMUNITY: LAUNCH ALERTS + OPINIONS -->
+    <section class="section community" id="community" aria-labelledby="community-title">
+      <div class="container">
+        <p class="eyebrow center"><span lang="en">Community</span><span lang="es">Comunidad</span></p>
+        <h2 id="community-title" class="center"><span lang="en">Stay updated</span><span lang="es">Mantente al día</span></h2>
+        <div class="community__grid">
+          <form class="panel-form reveal" id="subscribe-form" novalidate>
+            <h3><span lang="en">Launch alerts</span><span lang="es">Aviso de lanzamiento</span></h3>
+            <p class="panel-form__lede"><span lang="en">Leave your email and we'll let you know when Weeping Rose launches. No spam.</span><span lang="es">Déjanos tu email y te avisaremos cuando salga Weeping Rose. Sin spam.</span></p>
+            <label><span lang="en">Name</span><span lang="es">Nombre</span><input name="name" maxlength="80" autocomplete="name" required></label>
+            <label>Email<input name="email" type="email" maxlength="120" autocomplete="email" required></label>
+            <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+            <label class="check"><input name="consent" type="checkbox" required> <span><span lang="en">I agree to receive emails about Weeping Rose. I can unsubscribe at any time by writing to kaalabaloo.contact@gmail.com.</span><span lang="es">Acepto recibir emails sobre Weeping Rose. Puedo darme de baja cuando quiera escribiendo a kaalabaloo.contact@gmail.com.</span></span></label>
+            <p class="form-msg" role="status" aria-live="polite"></p>
+            <button class="btn" type="submit"><span lang="en">Notify me</span><span lang="es">Avisadme</span></button>
+          </form>
+
+          <form class="panel-form reveal" id="feedback-form" novalidate>
+            <h3><span lang="en">Opinion box</span><span lang="es">Bandeja de opiniones</span></h3>
+            <p class="panel-form__lede"><span lang="en">Bugs, suggestions or the moment that scared you most. Only the team can read it.</span><span lang="es">Errores, sugerencias o el momento que más miedo te dio. Solo lo lee el equipo.</span></p>
+            <label><span lang="en">Name (optional)</span><span lang="es">Nombre (opcional)</span><input name="name" maxlength="80" autocomplete="name"></label>
+            <fieldset class="stars">
+              <legend><span lang="en">Rating (optional)</span><span lang="es">Valoración (opcional)</span></legend>
+              <div class="stars__row">
+                <input type="radio" name="rating" id="r5" value="5"><label for="r5" title="5">★</label>
+                <input type="radio" name="rating" id="r4" value="4"><label for="r4" title="4">★</label>
+                <input type="radio" name="rating" id="r3" value="3"><label for="r3" title="3">★</label>
+                <input type="radio" name="rating" id="r2" value="2"><label for="r2" title="2">★</label>
+                <input type="radio" name="rating" id="r1" value="1"><label for="r1" title="1">★</label>
+              </div>
+            </fieldset>
+            <label><span lang="en">Your opinion</span><span lang="es">Tu opinión</span><textarea name="message" rows="5" maxlength="2000" required></textarea></label>
+            <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+            <p class="form-msg" role="status" aria-live="polite"></p>
+            <button class="btn" type="submit"><span lang="en">Send</span><span lang="es">Enviar</span></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEHIND THE GAME: a hand of cards dealt onto the table; tilt them, flip them -->
+    <section class="section maker" id="maker" aria-labelledby="maker-title">
+      <div class="container">
+        <p class="eyebrow center"><span lang="en">Behind the game</span><span lang="es">Detrás del juego</span></p>
+        <h2 id="maker-title" class="center"><span lang="en">The team</span><span lang="es">El equipo</span></h2>
+        <p class="maker__lede center">
+          <span lang="en">Weeping Rose is an independent game developed in Madrid. Its setting is based on <a href="#place">Santa Lucía del Trampal</a>, a Visigothic church in Alcuéscar (Cáceres).</span>
+          <span lang="es">Weeping Rose es un juego independiente desarrollado en Madrid. Su escenario está basado en <a href="#place">Santa Lucía del Trampal</a>, una iglesia visigoda de Alcuéscar (Cáceres).</span>
+        </p>
+        <ul class="deck" id="deck">
+          <li class="card ">
+            <a class="card__inner" href="https://www.instagram.com/siiixdelta/" target="_blank" rel="noopener">
+              <span class="card__face card__front">
+                <span class="card__avatar" data-initials="SG"><img src="assets/img/team/sandra.jpg" alt="" loading="lazy" onerror="this.remove()"></span>
+                <span class="card__name">Sandra Guillén</span><span class="card__tag">@siiixdelta</span>
+                <span class="card__role"><span lang="en">Graphic design, logos and illustrations</span><span lang="es">Diseño gráfico, logotipos e ilustraciones</span></span>
+              </span>
+              <span class="card__face card__back">
+                <img class="is-logo" src="assets/img/logo.png" alt="" loading="lazy">
+                <span class="card__link">Instagram ↗</span>
+                <span class="card__quote"><span lang="en">Logo design and illustrations</span><span lang="es">Diseño del logo e ilustraciones</span></span>
+              </span>
+            </a>
+          </li>
+          <li class="card ">
+            <a class="card__inner" href="https://colormotional.es" target="_blank" rel="noopener">
+              <span class="card__face card__front">
+                <span class="card__avatar" data-initials="PM"><img src="assets/img/team/pedro.jpg" alt="" loading="lazy" onerror="this.remove()"></span>
+                <span class="card__name">Pedro Martínez</span><span class="card__tag">ColorMotional</span>
+                <span class="card__role"><span lang="en">Modelling and animation of the main enemy · Original music (OST)</span><span lang="es">Modelado y animación del enemigo principal · Música original (OST)</span></span>
+              </span>
+              <span class="card__face card__back">
+                <img src="assets/img/shot-4-thumb.jpg" alt="" loading="lazy">
+                <span class="card__link">Web ↗</span>
+                <span class="card__quote"><span lang="en">Enemy modelling and animation, and music</span><span lang="es">Modelado y animación del enemigo, y música</span></span>
+              </span>
+            </a>
+          </li>
+          <li class="card card--lead">
+            <a class="card__inner" href="https://www.instagram.com/kaala_baloo/" target="_blank" rel="noopener">
+              <span class="card__face card__front">
+                <span class="card__avatar" data-initials="MC"><img src="assets/img/team/myriam.jpg" alt="" loading="lazy" onerror="this.remove()"></span>
+                <span class="card__name">Myriam Collada</span><span class="card__tag">KaalaBaloo</span>
+                <span class="card__role"><span lang="en">Direction, production, design, programming, art and implementation</span><span lang="es">Dirección, producción, diseño, programación, arte e implementación</span></span>
+              </span>
+              <span class="card__face card__back">
+                <img class="is-logo" src="assets/img/graveworks.png" alt="" loading="lazy">
+                <span class="card__link">Instagram ↗</span>
+                <span class="card__quote"><span lang="en">Creation and development of the game</span><span lang="es">Creación y desarrollo del juego</span></span>
+              </span>
+            </a>
+          </li>
+          <li class="card ">
+            <a class="card__inner" href="https://www.linkedin.com/in/alvaro-benedi-sanchez-17a14a291/" target="_blank" rel="noopener">
+              <span class="card__face card__front">
+                <span class="card__avatar" data-initials="ÁB"><img src="assets/img/team/alvaro.jpg" alt="" loading="lazy" onerror="this.remove()"></span>
+                <span class="card__name">Álvaro Benedi</span>
+                <span class="card__role"><span lang="en">Level design · Testing and gameplay validation</span><span lang="es">Diseño de niveles · Tester y validación de gameplay</span></span>
+              </span>
+              <span class="card__face card__back">
+                <img src="assets/img/shot-3-thumb.jpg" alt="" loading="lazy">
+                <span class="card__link">LinkedIn ↗</span>
+                <span class="card__quote"><span lang="en">Level design and testing</span><span lang="es">Diseño de niveles y testing</span></span>
+              </span>
+            </a>
+          </li>
+        </ul>
+        <div class="thanks">
+          <p class="thanks__title"><span lang="en">Special thanks</span><span lang="es">Agradecimientos</span></p>
+          <ul class="thanks__list">
+            <li><strong>Fran Soler</strong> · <span lang="en">demo blocking and design</span><span lang="es">blocking y diseño de la demo</span></li>
+            <li><strong>Luis Sagastibelza</strong> · UDIT</li>
+            <li><strong>Noel Pradana</strong> · UDIT</li>
+            <li><strong>Lluís García Morueco</strong> · UDIT</li>
+            <li><strong>UDIT</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEAM CTA -->
+    <section class="section cta" id="cta" aria-labelledby="cta-title">
+      <div class="cta__glow" aria-hidden="true"></div>
+      <div class="container center cta__inner">
+        <img src="assets/img/rose.png" alt="" width="96" height="96" class="cta__rose">
+        <h2 id="cta-title"><span lang="en">Coming soon to Steam</span><span lang="es">Muy pronto en Steam</span></h2>
+        <p class="cta__sub"><span lang="en">Add it to your wishlist and Steam will notify you on launch day.</span><span lang="es">Añádelo a tu lista de deseados y Steam te avisará el día del lanzamiento.</span></p>
+        <div class="candles" id="candles" aria-hidden="true"><div class="candles__row" style="--r:0"><span class="candle" style="--d:0.49s"><i class="flame"></i></span><span class="candle" style="--d:0.23s"><i class="flame"></i></span><span class="candle" style="--d:0.98s"><i class="flame"></i></span><span class="candle" style="--d:0.11s"><i class="flame"></i></span><span class="candle" style="--d:0.80s"><i class="flame"></i></span><span class="candle" style="--d:0.55s"><i class="flame"></i></span><span class="candle" style="--d:0.09s"><i class="flame"></i></span><span class="candle" style="--d:0.76s"><i class="flame"></i></span><span class="candle" style="--d:0.06s"><i class="flame"></i></span></div><div class="candles__row" style="--r:1"><span class="candle" style="--d:0.65s"><i class="flame"></i></span><span class="candle" style="--d:0.10s"><i class="flame"></i></span><span class="candle" style="--d:0.14s"><i class="flame"></i></span><span class="candle" style="--d:0.64s"><i class="flame"></i></span><span class="candle" style="--d:1.24s"><i class="flame"></i></span><span class="candle" style="--d:0.19s"><i class="flame"></i></span><span class="candle" style="--d:0.33s"><i class="flame"></i></span><span class="candle" style="--d:0.94s"><i class="flame"></i></span><span class="candle" style="--d:1.42s"><i class="flame"></i></span><span class="candle" style="--d:0.87s"><i class="flame"></i></span><span class="candle" style="--d:0.60s"><i class="flame"></i></span></div><div class="candles__row" style="--r:2"><span class="candle" style="--d:1.46s"><i class="flame"></i></span><span class="candle" style="--d:0.07s"><i class="flame"></i></span><span class="candle" style="--d:1.29s"><i class="flame"></i></span><span class="candle" style="--d:0.43s"><i class="flame"></i></span><span class="candle" style="--d:0.22s"><i class="flame"></i></span><span class="candle" style="--d:0.18s"><i class="flame"></i></span><span class="candle" style="--d:0.46s"><i class="flame"></i></span><span class="candle" style="--d:1.22s"><i class="flame"></i></span><span class="candle" style="--d:0.27s"><i class="flame"></i></span><span class="candle" style="--d:0.87s"><i class="flame"></i></span><span class="candle" style="--d:0.96s"><i class="flame"></i></span><span class="candle" style="--d:0.56s"><i class="flame"></i></span><span class="candle" style="--d:0.82s"><i class="flame"></i></span></div></div>
+        <a class="btn btn--big" href="https://store.steampowered.com/app/5778070/" target="_blank" rel="noopener">
+          <span lang="en">Wishlist on Steam</span><span lang="es">Añadir a la lista de deseados</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section class="events" id="events" aria-labelledby="events-title">
+      <div class="container"><p class="eyebrow center" id="events-title"><span lang="en">Events</span><span lang="es">Eventos</span></p></div>
+      <div class="ticker">
+        <div class="ticker__track">
+          <ul class="ticker__group">
+            <li class="ev ev--award"><span class="ev__icon" aria-hidden="true">🏆</span><span class="ev__kind"><span lang="en">Award</span><span lang="es">Premio</span></span><strong><span lang="en">First Prize · Match in Games 2026</span><span lang="es">Primer premio · Match in Games 2026</span></strong><span class="ev__where">UDIT, Madrid</span></li>
+            <li class="ev"><span class="ev__kind"><span lang="en">Event</span><span lang="es">Evento</span></span><strong>Match in Games 2026</strong><span class="ev__where">UDIT, Madrid · <span lang="en">10 June 2026</span><span lang="es">10 de junio de 2026</span></span></li>
+            <li class="ev"><span class="ev__kind"><span lang="en">Event</span><span lang="es">Evento</span></span><strong>BIG Conference 2026</strong><span class="ev__where"><span lang="en">11–12 December 2026</span><span lang="es">11 y 12 de diciembre de 2026</span></span></li>
+          </ul>
+          <ul class="ticker__group" aria-hidden="true">
+            <li class="ev ev--award"><span class="ev__icon" aria-hidden="true">🏆</span><span class="ev__kind"><span lang="en">Award</span><span lang="es">Premio</span></span><strong><span lang="en">First Prize · Match in Games 2026</span><span lang="es">Primer premio · Match in Games 2026</span></strong><span class="ev__where">UDIT, Madrid</span></li>
+            <li class="ev"><span class="ev__kind"><span lang="en">Event</span><span lang="es">Evento</span></span><strong>Match in Games 2026</strong><span class="ev__where">UDIT, Madrid · <span lang="en">10 June 2026</span><span lang="es">10 de junio de 2026</span></span></li>
+            <li class="ev"><span class="ev__kind"><span lang="en">Event</span><span lang="es">Evento</span></span><strong>BIG Conference 2026</strong><span class="ev__where"><span lang="en">11–12 December 2026</span><span lang="es">11 y 12 de diciembre de 2026</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRESS -->
+    <section class="section press" id="press" aria-labelledby="press-title">
+      <div class="container press__grid">
+        <div>
+          <p class="eyebrow"><span lang="en">Press &amp; events</span><span lang="es">Prensa y eventos</span></p>
+          <h2 id="press-title"><span lang="en">Fact sheet</span><span lang="es">Ficha</span></h2>
+          <dl class="facts-list">
+            <div><dt><span lang="en">Developer</span><span lang="es">Desarrollo</span></dt><dd>GraveWorks · Madrid</dd></div>
+            <div><dt><span lang="en">Genre</span><span lang="es">Género</span></dt><dd><span lang="en">Psychological horror, survival</span><span lang="es">Terror psicológico, supervivencia</span></dd></div>
+            <div><dt><span lang="en">Platforms</span><span lang="es">Plataformas</span></dt><dd>PC · Windows &amp; Linux (Steam)</dd></div>
+            <div><dt><span lang="en">Players</span><span lang="es">Jugadores</span></dt><dd><span lang="en">Single-player</span><span lang="es">Un jugador</span></dd></div>
+            <div><dt><span lang="en">Engine</span><span lang="es">Motor</span></dt><dd>Godot</dd></div>
+            <div><dt><span lang="en">Release</span><span lang="es">Lanzamiento</span></dt><dd><span lang="en">Coming soon</span><span lang="es">Próximamente</span></dd></div>
+          </dl>
+        </div>
+        <div class="contact">
+          <h3><span lang="en">Contact</span><span lang="es">Contacto</span></h3>
+          <p><span lang="en">For press, events, publishers and creators:</span><span lang="es">Para prensa, eventos, publishers y creadores de contenido:</span></p>
+          <p><a class="contact__mail" href="mailto:kaalabaloo.contact@gmail.com">kaalabaloo.contact@gmail.com</a></p>
+          <ul class="social">
+            <li><a href="https://www.instagram.com/weepingrose_official/" target="_blank" rel="noopener">Instagram · @weepingrose_official</a></li>
+            <li><a href="https://www.instagram.com/kaala_baloo/" target="_blank" rel="noopener">Instagram · @kaala_baloo</a></li>
+            <li><a href="https://store.steampowered.com/app/5778070/" target="_blank" rel="noopener">Steam</a></li>
+          </ul>
+          <p class="note"><span lang="en">Press kit and demo keys available on request.</span><span lang="es">Press kit y claves de la demo disponibles bajo petición.</span></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/img/graveworks.png" alt="GraveWorks" width="80" height="80">
+    <p>© 2026 GraveWorks. <span lang="en">All rights reserved.</span><span lang="es">Todos los derechos reservados.</span></p>
+    <p class="footer__small"><span lang="en">Steam and the Steam logo are trademarks of Valve Corporation.</span><span lang="es">Steam y el logotipo de Steam son marcas de Valve Corporation.</span></p>
+    <p class="footer__small"><a href="tareas/"><span lang="en">Team area</span><span lang="es">Área del equipo</span></a></p>
+  </footer>
+
+  <dialog class="lightbox" aria-label="Screenshot">
+    <button class="lightbox__close" type="button" aria-label="Close / Cerrar">×</button>
+    <img alt="">
+    <p class="lightbox__credit" hidden></p>
+  </dialog>
+
+  <script src="js/main.js"></script>
+  <script src="js/experience.js?v=39"></script>
+  <script type="module" src="js/community.js"></script>
+</body>
+</html>

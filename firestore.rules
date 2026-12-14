@@ -1,0 +1,96 @@
+rules_version = '2';
+
+// Reglas del panel de tareas de Weeping Rose.
+// Pégalas en Consola de Firebase > Firestore Database > Reglas > Publicar.
+//
+// - Administración: solo la cuenta kaalabaloo@weepingrose.invalid (usuario "kaalabaloo").
+// - Miembros: cuentas con un documento users/{uid} activo, creado por la administración.
+//   Pueden ver todas las tareas y cambiar SOLO el estado de las tareas que tienen asignadas.
+// - Cualquier otra cuenta no puede leer ni escribir nada.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email == 'kaalabaloo@weepingrose.invalid';
+    }
+
+    function profile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isMember() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && profile().active == true;
+    }
+
+    function validStatus(s) {
+      return s in ['todo', 'progress', 'review', 'done'];
+    }
+
+    // Tarea completa (la escribe la administración): área de la lista fija
+    // y fecha límite vacía o en formato AAAA-MM-DD.
+    function validTask(d) {
+      return validStatus(d.status)
+        && d.area in ['bugs', 'arte', 'audio', 'marketing', 'programacion', 'diseno', 'ux']
+        && d.title is string && d.title.size() > 0 && d.title.size() <= 200
+        && (!('due' in d) || d.due == '' || d.due.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'))
+        && d.assignees is list
+        && (!('dependsOn' in d) || (d.dependsOn is list && d.dependsOn.size() <= 50));
+    }
+
+    match /users/{uid} {
+      allow read: if isAdmin() || isMember();
+      // La administración crea, edita y desactiva cuentas.
+      // (El primer acceso de kaalabaloo crea su propio perfil de admin.)
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Aviso de lanzamiento: cualquiera puede apuntarse (solo crear, no leer).
+    // El id es el SHA-256 del email, así que apuntarse dos veces se rechaza.
+    match /subscribers/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name', 'email', 'lang', 'consent', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 80
+        && request.resource.data.email is string && request.resource.data.email.size() <= 120
+        && request.resource.data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$')
+        && request.resource.data.consent == true
+        && request.resource.data.lang in ['es', 'en']
+        && request.resource.data.createdAt == request.time;
+      allow read, delete: if isAdmin();
+    }
+
+    // Bandeja de opiniones: cualquiera puede enviar; solo la administración lee.
+    match /feedback/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name', 'message', 'rating', 'lang', 'createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 80
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 3 && request.resource.data.message.size() <= 2000
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 0 && request.resource.data.rating <= 5
+        && request.resource.data.lang in ['es', 'en']
+        && request.resource.data.createdAt == request.time;
+      allow read, delete: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+    }
+
+    match /tasks/{taskId} {
+      allow read: if isAdmin() || isMember();
+      allow create: if isAdmin() && validTask(request.resource.data);
+      allow delete: if isAdmin();
+      allow update: if (isAdmin() && validTask(request.resource.data))
+        || (
+          isMember()
+          && request.auth.uid in resource.data.assignees
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['status', 'updatedAt', 'updatedBy', 'updatedByName'])
+          && validStatus(request.resource.data.status)
+          && request.resource.data.updatedBy == request.auth.uid
+        );
+    }
+  }
+}

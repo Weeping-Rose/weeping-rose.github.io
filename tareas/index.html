@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tareas del equipo · Weeping Rose</title>
+  <meta name="theme-color" content="#0d0508">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="stylesheet" href="tareas.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../"><img src="../assets/img/rose.png" alt="" width="30" height="30"><span>Weeping Rose</span></a>
+    <div class="who" id="who" hidden>
+      <div class="ov" id="overview" hidden>
+        <button class="btn btn--ghost ov__toggle" type="button" id="ov-toggle" aria-expanded="false" aria-controls="ov-panel">Todas las tareas <span class="badge zero" id="ov-count">0</span></button>
+        <div class="ov__panel" id="ov-panel" role="dialog" aria-label="Todas las tareas" hidden>
+          <div class="ov__head">
+            <label class="check"><input type="checkbox" id="ov-all"> Seleccionar todas</label>
+            <span class="spacer"></span>
+            <button class="btn btn--danger" type="button" id="ov-delete" disabled>Eliminar seleccionadas</button>
+          </div>
+          <ul class="overview__list" id="ov-list"></ul>
+        </div>
+      </div>
+      <span class="who__name" id="who-name"></span>
+      <button class="link" type="button" id="btn-password">Cambiar contraseña</button>
+      <button class="link" type="button" id="btn-logout">Salir</button>
+    </div>
+  </header>
+
+  <p class="banner" id="demo-banner" hidden>Modo demo: los datos se guardan solo en este navegador. Usuarios de prueba: <b>kaalabaloo</b>, <b>ana</b> y <b>leo</b>, contraseña <b>demo1234</b>. <button class="link" type="button" id="btn-reset-demo">Restablecer demo</button></p>
+
+  <!-- Sin configurar -->
+  <main class="center-card" id="view-unconfigured" hidden>
+    <div class="card">
+      <h1>Panel no configurado</h1>
+      <p>Falta conectar el panel de tareas con Firebase. Sigue los pasos del archivo <code>LEEME.md</code> del repositorio.</p>
+    </div>
+  </main>
+
+  <!-- Login -->
+  <main class="center-card" id="view-login" hidden>
+    <form class="card login" id="login-form" method="post" action="#" novalidate>
+      <img src="../assets/img/rose.png" alt="" width="56" height="56" class="login__rose">
+      <h1>Área del equipo</h1>
+      <p class="muted">Acceso solo para personas autorizadas.</p>
+      <label>Usuario<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+      <label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
+      <p class="error" id="login-error" role="alert"></p>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+  </main>
+
+  <!-- Panel -->
+  <div class="wrap" id="view-app" hidden>
+    <header class="head">
+      <div>
+        <p class="eyebrow">Weeping Rose · Equipo</p>
+        <h1>Tareas</h1>
+        <p class="lede" id="lede"></p>
+      </div>
+      <div class="admin-actions" id="admin-actions" hidden>
+        <button class="btn" type="button" id="btn-new-task">Nueva tarea</button>
+        <button class="btn btn--ghost" type="button" id="btn-users">Contribuidores</button>
+        <button class="btn btn--ghost" type="button" id="btn-subs">Suscriptores <span class="badge" id="subs-count">0</span></button>
+        <button class="btn btn--ghost" type="button" id="btn-feedback">Opiniones <span class="badge" id="fb-count">0</span></button>
+      </div>
+    </header>
+
+    <section class="progress" aria-label="Progreso">
+      <div class="counts">
+        <span class="count pct"><b id="pct">–</b> completado</span>
+        <span class="count"><i class="dot" data-s="done"></i><b id="n-done">–</b> completadas</span>
+        <span class="count"><i class="dot" data-s="review"></i><b id="n-review">–</b> esperando validación</span>
+        <span class="count"><i class="dot" data-s="progress"></i><b id="n-progress">–</b> en proceso</span>
+        <span class="count"><i class="dot" data-s="todo"></i><b id="n-todo">–</b> pendientes</span>
+        <span class="count count--late" hidden><b id="n-overdue">0</b> vencidas</span>
+      </div>
+      <div class="bar" aria-hidden="true">
+        <span data-s="done" id="bar-done"></span><span data-s="review" id="bar-review"></span><span data-s="progress" id="bar-progress"></span>
+      </div>
+      <p class="muted small" id="scope-note"></p>
+    </section>
+
+    <section class="filters" aria-label="Filtros">
+      <div class="filter-row"><span class="filter-label">Ver</span><div class="chips" id="f-scope"></div></div>
+      <div class="filter-row"><span class="filter-label">Persona</span><div class="chips" id="f-person"></div></div>
+      <div class="filter-row"><span class="filter-label">Estado</span><div class="chips" id="f-status"></div></div>
+      <div class="filter-row"><span class="filter-label">Prioridad</span><div class="chips" id="f-prio"></div></div>
+      <div class="filter-row"><span class="filter-label">Área</span><div class="chips" id="f-area"></div></div>
+      <div class="filter-row">
+        <label class="filter-label" for="q">Buscar</label>
+        <input id="q" type="search" placeholder="Título, notas o persona" autocomplete="off">
+      </div>
+    </section>
+
+    <main id="groups"><div class="empty">Cargando las tareas…</div></main>
+  </div>
+
+  <!-- Editor de tarea -->
+  <dialog class="dlg" id="dlg-task">
+    <form method="dialog" id="task-form" class="dlg__body">
+      <h2 id="task-dlg-title">Nueva tarea</h2>
+      <label>Área<select name="area" required></select></label>
+      <label>Título<input name="title" maxlength="200" required></label>
+      <fieldset><legend>Responsables</legend><div class="checks" id="task-assignees"></div></fieldset>
+      <div class="grid3">
+        <label>Estado<select name="status" id="task-status"></select></label>
+        <label>Esfuerzo<select name="effort"><option value="">–</option><option>S</option><option>M</option><option>L</option></select></label>
+        <label>Fecha límite<input name="due" type="date"></label>
+      </div>
+      <div class="dep-field">
+        <label for="dep-add">Depende de</label>
+        <div class="dep-chips" id="task-deps"></div>
+        <select id="dep-add"></select>
+        <p class="muted small">Las tareas que dependen de otras aparecen debajo de ellas, para hacerlas en ese orden.</p>
+      </div>
+      <label class="check"><input name="urgent" type="checkbox"> Urgente <span class="muted small">(se activa automáticamente al pasar la fecha límite)</span></label>
+      <label>Notas o pasos<textarea name="notes" rows="5" maxlength="5000"></textarea></label>
+      <p class="error" id="task-error" role="alert"></p>
+      <div class="dlg__actions">
+        <button class="btn btn--danger" type="button" id="task-delete" hidden>Eliminar</button>
+        <span class="spacer"></span>
+        <button class="btn btn--ghost" type="button" data-close>Cancelar</button>
+        <button class="btn" type="submit" id="task-save">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Equipo -->
+  <dialog class="dlg" id="dlg-users">
+    <div class="dlg__body">
+      <h2>Contribuidores</h2>
+      <p class="muted small">Solo estas personas pueden entrar. «Desactivar» quita el acceso pero se puede reactivar; «Eliminar» borra a la persona del equipo y la quita de sus tareas.</p>
+      <ul class="users" id="users-list"></ul>
+      <form id="user-form" class="user-form" method="post" action="#" novalidate>
+        <h3>Añadir contribuidor</h3>
+        <div class="grid3">
+          <label>Usuario<input name="username" autocapitalize="none" spellcheck="false" placeholder="ana" required></label>
+          <label>Nombre visible<input name="displayName" maxlength="40" placeholder="Ana" required></label>
+          <label>Contraseña inicial<input name="password" type="text" minlength="6" autocomplete="off" required></label>
+        </div>
+        <p class="muted small">Usuario: 3 a 30 caracteres, minúsculas, números, punto, guion o guion bajo. Pásale la contraseña en persona; podrá cambiarla al entrar.</p>
+        <p class="error" id="user-error" role="alert"></p>
+        <div class="dlg__actions"><span class="spacer"></span><button class="btn" type="submit">Añadir</button></div>
+      </form>
+      <div class="dlg__actions"><span class="spacer"></span><button class="btn btn--ghost" type="button" data-close>Cerrar</button></div>
+    </div>
+  </dialog>
+
+  <!-- Suscriptores -->
+  <dialog class="dlg dlg--wide" id="dlg-subs">
+    <div class="dlg__body">
+      <h2>Aviso de lanzamiento</h2>
+      <p class="muted small" id="subs-summary"></p>
+      <div class="dlg__actions">
+        <button class="btn btn--ghost" type="button" id="subs-copy">Copiar emails</button>
+        <button class="btn btn--ghost" type="button" id="subs-csv">Descargar CSV</button>
+      </div>
+      <ul class="inbox" id="subs-list"></ul>
+      <div class="dlg__actions"><span class="spacer"></span><button class="btn btn--ghost" type="button" data-close>Cerrar</button></div>
+    </div>
+  </dialog>
+
+  <!-- Opiniones -->
+  <dialog class="dlg dlg--wide" id="dlg-feedback">
+    <div class="dlg__body">
+      <h2>Bandeja de opiniones</h2>
+      <div class="chips" id="fb-filter"></div>
+      <ul class="inbox" id="fb-list"></ul>
+      <div class="dlg__actions"><span class="spacer"></span><button class="btn btn--ghost" type="button" data-close>Cerrar</button></div>
+    </div>
+  </dialog>
+
+  <!-- Contraseña -->
+  <dialog class="dlg" id="dlg-password">
+    <form method="dialog" id="password-form" class="dlg__body" novalidate>
+      <h2>Cambiar contraseña</h2>
+      <label>Contraseña actual<input name="current" type="password" autocomplete="current-password" required></label>
+      <label>Nueva contraseña<input name="next" type="password" autocomplete="new-password" minlength="6" required></label>
+      <label>Repite la nueva<input name="repeat" type="password" autocomplete="new-password" minlength="6" required></label>
+      <p class="error" id="password-error" role="alert"></p>
+      <div class="dlg__actions"><span class="spacer"></span>
+        <button class="btn btn--ghost" type="button" data-close>Cancelar</button>
+        <button class="btn" type="submit">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
