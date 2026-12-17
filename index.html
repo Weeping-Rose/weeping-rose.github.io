@@ -32,9 +32,9 @@
       <a href="#legend"><span lang="en">The legend</span><span lang="es">La leyenda</span></a>
       <a href="#place"><span lang="en">The place</span><span lang="es">El lugar</span></a>
       <a href="#gallery"><span lang="en">Gallery</span><span lang="es">Galería</span></a>
-      <a href="#community"><span lang="en">Community</span><span lang="es">Comunidad</span></a>
       <a href="#events"><span lang="en">Events</span><span lang="es">Eventos</span></a>
       <a href="#press"><span lang="en">Press</span><span lang="es">Prensa</span></a>
+      <a href="#community"><span lang="en">Community</span><span lang="es">Comunidad</span></a>
     </nav>
     <div class="nav__actions">
       <button class="lang-toggle" type="button" aria-label="Cambiar a español / Switch to English">
@@ -254,66 +254,9 @@
           <button class="shot" type="button" data-full="assets/img/shot-4.jpg"><img src="assets/img/shot-4-thumb.jpg" alt="The creature stalks the player" loading="lazy" width="640" height="360"></button>
           <button class="shot" type="button" data-full="assets/img/shot-5.jpg"><img src="assets/img/shot-5-thumb.jpg" alt="Fountain in the abandoned courtyard" loading="lazy" width="640" height="360"></button>
         </div>
+        <div class="dots" id="dots" aria-label="Gallery"></div>
       </div>
       </div></div>
-    </section>
-
-    <section class="section links" id="links" aria-labelledby="links-title">
-      <div class="container">
-        <p class="eyebrow center"><span lang="en">Support the game</span><span lang="es">Apoya el juego</span></p>
-        <h2 id="links-title" class="center"><span lang="en">Add it to your wishlist</span><span lang="es">Añádelo a tu lista de deseados</span></h2>
-        <div class="plates">
-          <article class="plate reveal">
-            <img src="assets/img/qr-steam.png" alt="QR code: Wishlist Weeping Rose on Steam" width="300" height="360" loading="lazy">
-            <p><span lang="en">Steam will notify you at launch, and every wishlist helps the game reach more players.</span><span lang="es">Steam te avisará en el lanzamiento, y cada lista de deseados ayuda a que el juego llegue a más gente.</span></p>
-            <a class="btn" href="https://store.steampowered.com/app/5778070/" target="_blank" rel="noopener"><span lang="en">Open Steam</span><span lang="es">Abrir Steam</span></a>
-          </article>
-          <article class="plate reveal">
-            <img src="assets/img/qr-opinion.png" alt="QR code: tell us what you thought of the demo" width="300" height="360" loading="lazy">
-            <p><span lang="en">Played the demo? Tell us what you thought. The form takes two minutes and the team reads every reply.</span><span lang="es">¿Has jugado la demo? Cuéntanos qué te pareció. El formulario lleva dos minutos y el equipo lee todas las respuestas.</span></p>
-            <a class="btn btn--ghost" id="feedback-doc-link" href="#community"><span lang="en">Open the feedback form</span><span lang="es">Abrir el formulario</span></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section community" id="community" aria-labelledby="community-title">
-      <div class="container">
-        <p class="eyebrow center"><span lang="en">Community</span><span lang="es">Comunidad</span></p>
-        <h2 id="community-title" class="center"><span lang="en">Stay updated</span><span lang="es">Mantente al día</span></h2>
-        <div class="community__grid">
-          <form class="panel-form reveal" id="subscribe-form" novalidate>
-            <h3><span lang="en">Launch alerts</span><span lang="es">Aviso de lanzamiento</span></h3>
-            <p class="panel-form__lede"><span lang="en">Leave your email and we'll let you know when Weeping Rose launches. No spam.</span><span lang="es">Déjanos tu email y te avisaremos cuando salga Weeping Rose. Sin spam.</span></p>
-            <label><span lang="en">Name</span><span lang="es">Nombre</span><input name="name" maxlength="80" autocomplete="name" required></label>
-            <label>Email<input name="email" type="email" maxlength="120" autocomplete="email" required></label>
-            <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-            <label class="check"><input name="consent" type="checkbox" required> <span><span lang="en">I agree to receive emails about Weeping Rose. I can unsubscribe at any time by writing to kaalabaloo.contact@gmail.com.</span><span lang="es">Acepto recibir emails sobre Weeping Rose. Puedo darme de baja cuando quiera escribiendo a kaalabaloo.contact@gmail.com.</span></span></label>
-            <p class="form-msg" role="status" aria-live="polite"></p>
-            <button class="btn" type="submit"><span lang="en">Notify me</span><span lang="es">Avisadme</span></button>
-          </form>
-
-          <form class="panel-form reveal" id="feedback-form" novalidate>
-            <h3><span lang="en">Opinion box</span><span lang="es">Bandeja de opiniones</span></h3>
-            <p class="panel-form__lede"><span lang="en">Bugs, suggestions or the moment that scared you most. Only the team can read it.</span><span lang="es">Errores, sugerencias o el momento que más miedo te dio. Solo lo lee el equipo.</span></p>
-            <label><span lang="en">Name (optional)</span><span lang="es">Nombre (opcional)</span><input name="name" maxlength="80" autocomplete="name"></label>
-            <fieldset class="stars">
-              <legend><span lang="en">Rating (optional)</span><span lang="es">Valoración (opcional)</span></legend>
-              <div class="stars__row">
-                <input type="radio" name="rating" id="r5" value="5"><label for="r5" title="5">★</label>
-                <input type="radio" name="rating" id="r4" value="4"><label for="r4" title="4">★</label>
-                <input type="radio" name="rating" id="r3" value="3"><label for="r3" title="3">★</label>
-                <input type="radio" name="rating" id="r2" value="2"><label for="r2" title="2">★</label>
-                <input type="radio" name="rating" id="r1" value="1"><label for="r1" title="1">★</label>
-              </div>
-            </fieldset>
-            <label><span lang="en">Your opinion</span><span lang="es">Tu opinión</span><textarea name="message" rows="5" maxlength="2000" required></textarea></label>
-            <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-            <p class="form-msg" role="status" aria-live="polite"></p>
-            <button class="btn" type="submit"><span lang="en">Send</span><span lang="es">Enviar</span></button>
-          </form>
-        </div>
-      </div>
     </section>
 
     <section class="section maker" id="maker" aria-labelledby="maker-title">
@@ -395,6 +338,25 @@
       </div>
     </section>
 
+    <section class="section links" id="links" aria-labelledby="links-title">
+      <div class="container">
+        <p class="eyebrow center"><span lang="en">Support the game</span><span lang="es">Apoya el juego</span></p>
+        <h2 id="links-title" class="center"><span lang="en">Add it to your wishlist</span><span lang="es">Añádelo a tu lista de deseados</span></h2>
+        <div class="plates">
+          <article class="plate reveal">
+            <img src="assets/img/qr-steam.png" alt="QR code: Wishlist Weeping Rose on Steam" width="300" height="360" loading="lazy">
+            <p><span lang="en">Steam will notify you at launch, and every wishlist helps the game reach more players.</span><span lang="es">Steam te avisará en el lanzamiento, y cada lista de deseados ayuda a que el juego llegue a más gente.</span></p>
+            <a class="btn" href="https://store.steampowered.com/app/5778070/" target="_blank" rel="noopener"><span lang="en">Open Steam</span><span lang="es">Abrir Steam</span></a>
+          </article>
+          <article class="plate reveal">
+            <img src="assets/img/qr-opinion.png" alt="QR code: tell us what you thought of the demo" width="300" height="360" loading="lazy">
+            <p><span lang="en">Played the demo? Tell us what you thought. The form takes two minutes and the team reads every reply.</span><span lang="es">¿Has jugado la demo? Cuéntanos qué te pareció. El formulario lleva dos minutos y el equipo lee todas las respuestas.</span></p>
+            <a class="btn btn--ghost" id="feedback-doc-link" href="#community"><span lang="en">Open the feedback form</span><span lang="es">Abrir el formulario</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section cta" id="cta" aria-labelledby="cta-title">
       <div class="cta__glow" aria-hidden="true"></div>
       <div class="container center cta__inner">
@@ -450,6 +412,45 @@
             <li><a href="https://store.steampowered.com/app/5778070/" target="_blank" rel="noopener">Steam</a></li>
           </ul>
           <p class="note"><span lang="en">Press kit and demo keys available on request.</span><span lang="es">Press kit y claves de la demo disponibles bajo petición.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section community" id="community" aria-labelledby="community-title">
+      <div class="container">
+        <p class="eyebrow center"><span lang="en">Community</span><span lang="es">Comunidad</span></p>
+        <h2 id="community-title" class="center"><span lang="en">Stay updated</span><span lang="es">Mantente al día</span></h2>
+        <div class="community__grid">
+          <form class="panel-form reveal" id="subscribe-form" novalidate>
+            <h3><span lang="en">Launch alerts</span><span lang="es">Aviso de lanzamiento</span></h3>
+            <p class="panel-form__lede"><span lang="en">Leave your email and we'll let you know when Weeping Rose launches. No spam.</span><span lang="es">Déjanos tu email y te avisaremos cuando salga Weeping Rose. Sin spam.</span></p>
+            <label><span lang="en">Name</span><span lang="es">Nombre</span><input name="name" maxlength="80" autocomplete="name" required></label>
+            <label>Email<input name="email" type="email" maxlength="120" autocomplete="email" required></label>
+            <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+            <label class="check"><input name="consent" type="checkbox" required> <span><span lang="en">I agree to receive emails about Weeping Rose. I can unsubscribe at any time by writing to kaalabaloo.contact@gmail.com.</span><span lang="es">Acepto recibir emails sobre Weeping Rose. Puedo darme de baja cuando quiera escribiendo a kaalabaloo.contact@gmail.com.</span></span></label>
+            <p class="form-msg" role="status" aria-live="polite"></p>
+            <button class="btn" type="submit"><span lang="en">Notify me</span><span lang="es">Avisadme</span></button>
+          </form>
+
+          <form class="panel-form reveal" id="feedback-form" novalidate>
+            <h3><span lang="en">Opinion box</span><span lang="es">Bandeja de opiniones</span></h3>
+            <p class="panel-form__lede"><span lang="en">Bugs, suggestions or the moment that scared you most. Only the team can read it.</span><span lang="es">Errores, sugerencias o el momento que más miedo te dio. Solo lo lee el equipo.</span></p>
+            <label><span lang="en">Name (optional)</span><span lang="es">Nombre (opcional)</span><input name="name" maxlength="80" autocomplete="name"></label>
+            <fieldset class="stars">
+              <legend><span lang="en">Rating (optional)</span><span lang="es">Valoración (opcional)</span></legend>
+              <div class="stars__row">
+                <input type="radio" name="rating" id="r5" value="5"><label for="r5" title="5">★</label>
+                <input type="radio" name="rating" id="r4" value="4"><label for="r4" title="4">★</label>
+                <input type="radio" name="rating" id="r3" value="3"><label for="r3" title="3">★</label>
+                <input type="radio" name="rating" id="r2" value="2"><label for="r2" title="2">★</label>
+                <input type="radio" name="rating" id="r1" value="1"><label for="r1" title="1">★</label>
+              </div>
+            </fieldset>
+            <label><span lang="en">Your opinion</span><span lang="es">Tu opinión</span><textarea name="message" rows="5" maxlength="2000" required></textarea></label>
+            <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+            <p class="form-msg" role="status" aria-live="polite"></p>
+            <button class="btn" type="submit"><span lang="en">Send</span><span lang="es">Enviar</span></button>
+          </form>
         </div>
       </div>
     </section>

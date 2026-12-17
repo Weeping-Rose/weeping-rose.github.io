@@ -165,6 +165,7 @@ html.hint-done .hero__scroll, html.hint-done .hero__swipe { opacity: 0; visibili
 }
 
 .gallery { padding-block: 0; }
+.dots { display: none; }
 .hscroll { position: relative; }
 .hscroll__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; }
 .hscroll__pin > .container { width: 100%; max-width: none; padding-top: var(--nav-h); }
@@ -178,11 +179,17 @@ html.hint-done .hero__scroll, html.hint-done .hero__swipe { opacity: 0; visibili
 @media (hover: none), (max-width: 860px) {
   .hscroll { height: auto !important; }
   .hscroll__pin { position: static; height: auto; display: block; padding-block: 90px; }
-  .track { transform: none !important; width: auto; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
-  .track .shot { width: 82vw; scroll-snap-align: center; }
+  .track { transform: none !important; display: block; width: auto; max-width: 760px; margin-inline: auto; padding-inline: 20px; }
+  .track .shot { display: none; width: 100%; --sr: 140px; }
+  .track .shot.is-active { display: block; animation: shot-in .45s ease-out; }
   .track .shot img { filter: none; transform: none; }
-  .track .shot { --sx: 50%; --sy: 45%; --sr: 130px; touch-action: pan-x pan-y; }
+  .dots { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; margin-top: 16px; }
 }
+@keyframes shot-in { from { opacity: 0; } to { opacity: 1; } }
+.dots__dot { width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; }
+.dots__dot::before { content: ""; position: absolute; inset: 0; margin: auto; width: 8px; height: 8px; border-radius: 50%; background: var(--line); transition: background .25s, transform .25s; }
+.dots__dot.is-active::before { background: var(--rose-soft); transform: scale(1.35); }
+.dots__dot:focus-visible { outline: 1px solid var(--rose-soft); outline-offset: 2px; border-radius: 50%; }
 
 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
 .w > i { display: inline-block; font-style: normal; transform: translateY(110%); transition: transform 1s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i) * 45ms); }

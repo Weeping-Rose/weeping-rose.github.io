@@ -252,21 +252,53 @@
     hsSize();
     shots.forEach(function (sh) {
       sh.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "mouse" || !wide.matches) return;
         var b = sh.getBoundingClientRect();
         sh.style.setProperty("--sx", (e.clientX - b.left) + "px");
         sh.style.setProperty("--sy", (e.clientY - b.top) + "px");
         sh.style.setProperty("--sr", (Math.random() < 0.04 ? 185 : 215) + "px");
       });
-      function touchLight(e) {
-        var t = e.touches && e.touches[0]; if (!t) return;
-        var b = sh.getBoundingClientRect();
-        sh.style.setProperty("--sx", (t.clientX - b.left) + "px");
-        sh.style.setProperty("--sy", (t.clientY - b.top) + "px");
-      }
-      sh.addEventListener("touchstart", touchLight, { passive: true });
-      sh.addEventListener("touchmove", touchLight, { passive: true });
-      sh.addEventListener("pointerleave", function (e) { if (e.pointerType !== "mouse") return; sh.style.removeProperty("--sx"); sh.style.removeProperty("--sy"); });
+      sh.addEventListener("pointerleave", function (e) { if (e.pointerType !== "mouse" || !wide.matches) return; sh.style.removeProperty("--sx"); sh.style.removeProperty("--sy"); });
     });
+
+    // Mobile / touch: one big shot, dots underneath, flashlight driven by page scroll.
+    var dots = document.getElementById("dots"), cur = 0, mTick = false;
+    if (dots) {
+      shots.forEach(function (sh, i) {
+        var d = document.createElement("button");
+        d.type = "button"; d.className = "dots__dot";
+        d.setAttribute("aria-label", (i + 1) + " / " + shots.length);
+        d.addEventListener("click", function () { show(i); });
+        dots.appendChild(d);
+      });
+    }
+    function show(i) {
+      cur = i;
+      shots.forEach(function (sh, k) { sh.classList.toggle("is-active", k === i); });
+      if (dots) dots.querySelectorAll(".dots__dot").forEach(function (d, k) {
+        d.classList.toggle("is-active", k === i);
+        d.setAttribute("aria-current", k === i ? "true" : "false");
+      });
+      mLight();
+    }
+    function mLight() {
+      mTick = false;
+      if (wide.matches) return;
+      var sh = shots[cur]; if (!sh) return;
+      var b = sh.getBoundingClientRect(), vh = window.innerHeight;
+      var p = Math.max(0, Math.min(1, (vh - b.top) / (vh + b.height)));
+      var x = 50 + 36 * Math.sin(p * Math.PI * 3), y = 12 + 76 * p;
+      sh.style.setProperty("--sx", x.toFixed(1) + "%");
+      sh.style.setProperty("--sy", y.toFixed(1) + "%");
+    }
+    function mReset() {
+      hsSize();
+      if (wide.matches) shots.forEach(function (sh) { sh.style.removeProperty("--sx"); sh.style.removeProperty("--sy"); });
+      else mLight();
+    }
+    window.addEventListener("scroll", function () { if (!mTick && !wide.matches) { mTick = true; requestAnimationFrame(mLight); } }, { passive: true });
+    if (wide.addEventListener) wide.addEventListener("change", mReset);
+    show(0);
   }
 
   var heads = document.querySelectorAll(".section h2");
