@@ -272,8 +272,34 @@
         dots.appendChild(d);
       });
     }
+    // Drag a finger over the photo to aim the flashlight (the photo itself does not scroll the page).
+    var shotDrag = null, manual = false;
+    function aim(sh, e) {
+      var b = sh.getBoundingClientRect();
+      sh.style.setProperty("--sx", Math.max(0, Math.min(b.width, e.clientX - b.left)).toFixed(0) + "px");
+      sh.style.setProperty("--sy", Math.max(0, Math.min(b.height, e.clientY - b.top)).toFixed(0) + "px");
+    }
+    shots.forEach(function (sh) {
+      sh.addEventListener("pointerdown", function (e) {
+        if (wide.matches || e.pointerType === "mouse") return;
+        shotDrag = { x: e.clientX, y: e.clientY, moved: false }; manual = true;
+        try { sh.setPointerCapture(e.pointerId); } catch (_) {}
+        aim(sh, e);
+      });
+      sh.addEventListener("pointermove", function (e) {
+        if (!shotDrag || wide.matches) return;
+        if (Math.abs(e.clientX - shotDrag.x) + Math.abs(e.clientY - shotDrag.y) > 8) shotDrag.moved = true;
+        aim(sh, e);
+      });
+      function end() { if (shotDrag) setTimeout(function () { shotDrag = null; }, 0); }
+      sh.addEventListener("pointerup", end);
+      sh.addEventListener("pointercancel", end);
+    });
+    // A shotDrag should only move the light, not open the full-size photo.
+    track.addEventListener("click", function (e) { if (shotDrag && shotDrag.moved) { e.stopPropagation(); e.preventDefault(); } }, true);
+
     function show(i) {
-      cur = i;
+      cur = i; manual = false;
       shots.forEach(function (sh, k) { sh.classList.toggle("is-active", k === i); });
       if (dots) dots.querySelectorAll(".dots__dot").forEach(function (d, k) {
         d.classList.toggle("is-active", k === i);
@@ -283,7 +309,7 @@
     }
     function mLight() {
       mTick = false;
-      if (wide.matches) return;
+      if (wide.matches || manual) return;
       var sh = shots[cur]; if (!sh) return;
       var b = sh.getBoundingClientRect(), vh = window.innerHeight;
       var p = Math.max(0, Math.min(1, (vh - b.top) / (vh + b.height)));
