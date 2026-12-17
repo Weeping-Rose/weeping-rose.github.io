@@ -19,7 +19,7 @@
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform .9s ease; }
 .reveal.is-in { opacity: 1; transform: none; }
 
-.thorn { list-style: none; position: relative; max-width: 900px; margin: 56px auto 0; padding: 0 0 0 78px; display: grid; gap: 64px; }
+.thorn { list-style: none; position: relative; max-width: 1060px; margin: 40px auto 0; padding: 0 0 0 78px; display: grid; gap: 44px; }
 .thorn__vine { position: absolute; left: 0; top: 0; bottom: 0; width: 64px; pointer-events: none; }
 .vine { width: 100%; height: 100%; overflow: visible; }
 .vine__stem { fill: none; stroke-linecap: round; }
@@ -32,13 +32,14 @@
 .vine .grow { transform-box: fill-box; transform-origin: 0% 50%; transform: scale(0); transition: transform .7s cubic-bezier(.3,1.5,.5,1); }
 .vine .grow.is-on { transform: scale(1); }
 .vine__thorn.grow { transform-origin: 0% 50%; }
-.thorn__chapter { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 260px; column-gap: 32px; align-items: start; }
+.thorn__chapter { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 220px; grid-template-rows: auto auto 1fr; column-gap: 40px; align-items: start; }
 .thorn__chapter > :not(.rose):not(.thorn__img) { grid-column: 1; }
 .thorn__when { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--rose-soft); }
 .thorn__chapter h3 { margin-bottom: 10px; }
 .thorn__chapter p:last-child { color: var(--ink); margin: 0; }
-.romance { font-style: italic; font-size: 17px; line-height: 1.55; }
-.romance .st { display: block; margin-bottom: 1.05em; }
+.romance { font-style: italic; font-size: 16px; line-height: 1.5; }
+.romance > span[lang] { display: block; columns: 2; column-gap: 40px; }
+.romance .st { display: block; margin-bottom: .85em; break-inside: avoid; }
 .romance .st:last-child { margin-bottom: 0; }
 .romance .v { display: block; }
 .thorn__chapter--now h3 { color: #fff; }
@@ -58,7 +59,7 @@
 .thorn__when, .thorn__chapter h3 { opacity: clamp(.08, calc(var(--q) * 3), 1); transform: translateY(calc((1 - min(1, var(--q) * 3)) * 12px)); transition: opacity .2s linear, transform .2s linear; }
 .scrub .v, .scrub .sw { opacity: clamp(.12, calc((var(--q) * 1.25 - .15) * var(--n) - var(--i)), 1); transition: opacity .25s linear; }
 
-.thorn__img { grid-column: 2; grid-row: 1 / span 3; align-self: center; justify-self: center; position: relative; margin: 0; width: 210px; }
+.thorn__img { grid-column: 2; grid-row: 1 / span 3; align-self: start; justify-self: center; position: relative; margin: 4px 0 0; width: 200px; }
 .arch { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #000;
   border-radius: 999px 999px 8px 8px / 46% 46% 8px 8px;
   box-shadow: 0 0 0 1px rgba(255,138,163,.35), 0 0 0 7px rgba(13,5,8,.9), 0 0 0 8px rgba(255,138,163,.18), 0 24px 50px rgba(0,0,0,.6);
@@ -83,10 +84,11 @@
 }
 
 @media (max-width: 760px) {
-  .thorn { padding-left: 56px; gap: 48px; }
+  .thorn { padding-left: 56px; gap: 36px; }
+  .romance > span[lang] { columns: 1; }
   .thorn__vine { width: 44px; }
   .thorn__chapter { grid-template-columns: 1fr; }
-  .thorn__img { grid-column: 1; grid-row: auto; order: -1; margin-bottom: 18px; width: min(220px, 70%); justify-self: center; }
+  .thorn__img { grid-column: 1; grid-row: auto; order: -1; margin: 0 0 14px; width: min(170px, 52%); justify-self: center; }
   .rose { left: -60px; top: -8px; width: 50px; }
 }
 
@@ -371,3 +373,4 @@ a.card__inner { display: block; text-decoration: none; }
 .annex__note { margin: 0 0 18px; opacity: .75; }
 @media (hover: none), (max-width: 760px) { .plate img { display: none; } }
 @media (max-width: 520px) { .candle { width: 17px; } .candles__row { gap: calc(4px + var(--r) * 1px); padding: 0 8px 6px; } }
+@media (max-width: 900px) { .romance > span[lang] { columns: 1; } }
