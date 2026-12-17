@@ -175,7 +175,8 @@ html.hint-done .hero__scroll, html.hint-done .hero__swipe { opacity: 0; visibili
 .track .shot:hover { border-color: var(--rose-soft); }
 @media (hover: none), (max-width: 860px) {
   .hscroll { height: auto !important; }
-  .hscroll__pin { position: static; height: auto; display: block; padding-block: 90px; }
+  .hscroll__pin { position: static; height: auto; display: block; padding-block: clamp(52px, 7vw, 92px); }
+  .hscroll__pin > .container { padding-top: 0; }
   .track { transform: none !important; display: block; width: auto; max-width: 760px; margin-inline: auto; padding-inline: 20px; }
   .track .shot { display: none; width: 100%; --sr: 140px; touch-action: none; }
   .track .shot.is-active { display: block; animation: shot-in .45s ease-out; }
@@ -272,7 +273,7 @@ html.hint-done .hero__scroll, html.hint-done .hero__swipe { opacity: 0; visibili
 .nav { transition: opacity .6s, transform .6s, background .3s, border-color .3s; }
 html.gate-closed .nav { opacity: 0; transform: translateY(-100%); pointer-events: none; }
 
-.maker__lede { max-width: 660px; margin: 0 auto 44px; }
+.maker__lede { max-width: 660px; margin: 0 auto 36px; }
 .deck { list-style: none; margin: 0 auto; padding: 0; max-width: 1100px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 340px; gap: 20px; max-width: 1040px; perspective: 1400px; }
 .card { position: relative; --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%;
   transform: translate(var(--fx, 0px), var(--fy, 0px)) rotate(var(--fr, 0deg)); opacity: 0;
@@ -351,7 +352,7 @@ a.card__inner { display: block; text-decoration: none; }
 @keyframes beat { 0%,100% { scale: 1; } 15% { scale: 1.1; } 30% { scale: 1; } 45% { scale: 1.06; } }
 @media (prefers-reduced-motion: reduce) { .candle.is-lit .flame { animation: none; } }
 
-.events { padding: 70px 0 60px; background: #0b0406; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; }
+.events { padding: 52px 0 48px; background: #0b0406; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; }
 .events .eyebrow { margin-bottom: 26px; }
 .ticker { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; cursor: grab; overscroll-behavior-x: contain; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .ticker::-webkit-scrollbar { display: none; }

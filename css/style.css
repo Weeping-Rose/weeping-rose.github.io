@@ -38,7 +38,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .skip:focus { left: 8px; }
 :focus-visible { outline: 2px solid var(--rose-soft); outline-offset: 3px; }
 .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--rose-soft); margin-bottom: 14px; }
-.section { padding: clamp(72px, 10vw, 128px) 0; }
+.section { padding: clamp(52px, 7vw, 92px) 0; }
 
 .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 26px; background: var(--rose); color: #fff; font-weight: 700; font-size: 16px; letter-spacing: 0.5px; text-decoration: none; border: 2px solid var(--rose); border-radius: 4px; transition: background .2s, color .2s, transform .2s; }
 .btn:hover { background: #ff3d63; color: #fff; transform: translateY(-1px); }
