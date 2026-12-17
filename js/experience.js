@@ -172,17 +172,13 @@
     }
     var chapters = thorn.querySelectorAll(".thorn__chapter");
     chapters.forEach(function (c) {
-      var body = c.querySelector("p:last-of-type");
+      var body = c.querySelector(".romance");
       if (!body) return;
       body.classList.add("scrub");
-      body.querySelectorAll("span[lang]").forEach(function (part) {
-        var words = part.textContent.trim().split(/\s+/);
-        part.textContent = "";
-        part.style.setProperty("--n", words.length);
-        words.forEach(function (w, i) {
-          var sp = document.createElement("span"); sp.className = "sw"; sp.textContent = w; sp.style.setProperty("--i", i);
-          part.appendChild(sp); if (i < words.length - 1) part.appendChild(document.createTextNode(" "));
-        });
+      body.querySelectorAll(":scope > span[lang]").forEach(function (part) {
+        var lines = part.querySelectorAll(".v");
+        part.style.setProperty("--n", lines.length);
+        lines.forEach(function (v, i) { v.style.setProperty("--i", i); });
       });
     });
     var ticking = false;
@@ -259,9 +255,17 @@
         var b = sh.getBoundingClientRect();
         sh.style.setProperty("--sx", (e.clientX - b.left) + "px");
         sh.style.setProperty("--sy", (e.clientY - b.top) + "px");
-        sh.style.setProperty("--sr", (Math.random() < 0.04 ? 150 : 175) + "px");
+        sh.style.setProperty("--sr", (Math.random() < 0.04 ? 185 : 215) + "px");
       });
-      sh.addEventListener("pointerleave", function () { sh.style.removeProperty("--sx"); sh.style.removeProperty("--sy"); });
+      function touchLight(e) {
+        var t = e.touches && e.touches[0]; if (!t) return;
+        var b = sh.getBoundingClientRect();
+        sh.style.setProperty("--sx", (t.clientX - b.left) + "px");
+        sh.style.setProperty("--sy", (t.clientY - b.top) + "px");
+      }
+      sh.addEventListener("touchstart", touchLight, { passive: true });
+      sh.addEventListener("touchmove", touchLight, { passive: true });
+      sh.addEventListener("pointerleave", function (e) { if (e.pointerType !== "mouse") return; sh.style.removeProperty("--sx"); sh.style.removeProperty("--sy"); });
     });
   }
 
@@ -299,60 +303,69 @@
     });
   }
 
-  var gate = document.getElementById("gate"), doors = document.getElementById("doors");
-  if (gate && doors && !reduce) {
-    var gp = 0, gTick = false, anim = 0;
-    function ease(t) { return 1 - (1 - t) * (1 - t); }
-    function gateUpdate() {
-      gTick = false;
-      var span = Math.max(1, gate.offsetHeight - window.innerHeight);
-      gp = Math.max(0, Math.min(1, window.scrollY / span));
-      var open = Math.min(1, gp / 0.65), zoom = Math.max(0, (gp - 0.5) / 0.5);
-      doors.style.setProperty("--o", open.toFixed(4));
-      doors.style.setProperty("--z", zoom.toFixed(4));
-      hero.style.setProperty("--gp", gp.toFixed(4));
-      doors.classList.toggle("is-gone", gp >= 0.999);
-      document.documentElement.classList.toggle("gate-closed", gp < 0.9 && !doors.classList.contains("is-gone"));
-    }
-    window.addEventListener("scroll", function () { if (!gTick) { gTick = true; requestAnimationFrame(gateUpdate); } }, { passive: true });
-    window.addEventListener("resize", gateUpdate);
-    gateUpdate();
-    if (location.hash && location.hash !== "#top" && location.hash !== "#hero") { doors.classList.add("is-gone"); document.documentElement.classList.remove("gate-closed"); }
-
+  var html = document.documentElement, doors = document.getElementById("doors");
+  function bleed() {
+    if (reduce) { html.classList.add("bled"); return; }
+    html.classList.add("bleeding");
+    setTimeout(function () { html.classList.add("bled"); html.classList.remove("bleeding"); }, 4600);
+  }
+  function hintWatch() {
+    function chk() { if (window.scrollY > 40) { html.classList.add("hint-done"); window.removeEventListener("scroll", chk); } }
+    window.addEventListener("scroll", chk, { passive: true });
+  }
+  window.scrollTo(0, 0);
+  if (doors && !reduce) {
+    var opening = false;
+    function stopEv(e) { if (!opening || e.type !== "click") e.preventDefault(); }
+    doors.addEventListener("wheel", stopEv, { passive: false });
+    doors.addEventListener("touchmove", stopEv, { passive: false });
+    function keyBlock(e) { if (html.classList.contains("gate-closed") && ["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].indexOf(e.key) > -1) e.preventDefault(); }
+    window.addEventListener("keydown", keyBlock);
     doors.addEventListener("pointermove", function (e) {
       doors.style.setProperty("--tx", (e.clientX / window.innerWidth - 0.5).toFixed(3));
       doors.style.setProperty("--ty", (e.clientY / window.innerHeight - 0.5).toFixed(3));
     });
     doors.addEventListener("click", function () {
-      if (anim) return;
-      var from = window.scrollY, to = gate.offsetHeight - window.innerHeight, dur = 4200, t0 = performance.now();
-      var html = document.documentElement, prev = html.style.scrollBehavior;
-      html.style.scrollBehavior = "auto";
+      if (opening) return;
+      opening = true; doors.classList.add("is-opening");
+      var dur = 3400, t0 = performance.now(), bled = false;
+      function e2(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
       function step(now) {
         var t = Math.min(1, (now - t0) / dur);
-        window.scrollTo(0, from + (to - from) * ease(t));
-        if (t < 1) anim = requestAnimationFrame(step); else { anim = 0; html.style.scrollBehavior = prev; }
+        var open = e2(Math.min(1, t / 0.6)), zoom = Math.max(0, Math.min(1, (t - 0.42) / 0.58));
+        zoom = zoom * zoom * (3 - 2 * zoom);
+        doors.style.setProperty("--o", open.toFixed(4));
+        doors.style.setProperty("--z", zoom.toFixed(4));
+        if (!bled && t > 0.72) { bled = true; bleed(); }
+        if (t < 1) { requestAnimationFrame(step); return; }
+        doors.classList.add("is-gone");
+        html.classList.remove("gate-closed");
+        window.removeEventListener("keydown", keyBlock);
+        var h = location.hash && document.querySelector(location.hash);
+        if (h && location.hash !== "#top" && location.hash !== "#hero") h.scrollIntoView();
+        hintWatch();
       }
-      anim = requestAnimationFrame(step);
+      requestAnimationFrame(step);
     });
-    window.addEventListener("wheel", function () { if (anim) { cancelAnimationFrame(anim); anim = 0; document.documentElement.style.scrollBehavior = ""; } }, { passive: true });
+  } else {
+    html.classList.remove("gate-closed");
+    if (doors) doors.classList.add("is-gone");
+    bleed(); hintWatch();
   }
   var book = document.getElementById("notebook"), lb = document.querySelector(".lightbox");
   if (book) {
     var z = 10;
     function openPhoto(pol) {
       if (!lb || typeof lb.showModal !== "function") { window.open(pol.getAttribute("data-full"), "_blank"); return; }
-      var img = lb.querySelector("img"), cr = lb.querySelector(".lightbox__credit");
+      var img = lb.querySelector("img");
       img.src = pol.getAttribute("data-full"); img.alt = pol.querySelector("img").alt;
-      cr.textContent = pol.getAttribute("data-credit") + " · Wikimedia Commons"; cr.hidden = false;
       lb.showModal();
     }
-    if (lb) lb.addEventListener("close", function () { var cr = lb.querySelector(".lightbox__credit"); if (cr) cr.hidden = true; });
     book.querySelectorAll(".polaroid").forEach(function (pol) {
       var dx = 0, dy = 0, sx = 0, sy = 0, moved = false, down = false;
       pol.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPhoto(pol); } });
       pol.addEventListener("pointerdown", function (e) {
-        if (!canHover) return;
+        if (e.button) return;
         down = true; moved = false; sx = e.clientX - dx; sy = e.clientY - dy;
         pol.setPointerCapture(e.pointerId); pol.style.zIndex = ++z;
       });
@@ -365,7 +378,7 @@
         pol.style.setProperty("--dx", dx + "px"); pol.style.setProperty("--dy", dy + "px");
       });
       pol.addEventListener("pointerup", function () { if (!down) return; down = false; pol.classList.remove("is-drag"); if (!moved) openPhoto(pol); });
-      pol.addEventListener("click", function () { if (!canHover) openPhoto(pol); });
+      pol.addEventListener("pointercancel", function () { down = false; pol.classList.remove("is-drag"); });
     });
   }
   var deck = document.getElementById("deck");
@@ -412,6 +425,55 @@
         c.style.setProperty("--ry", "0deg"); c.style.setProperty("--rx", "0deg");
       });
     });
+  }
+  var tk = document.querySelector(".ticker"), tkTrack = tk && tk.querySelector(".ticker__track");
+  if (tk && tkTrack) {
+    var tkGroup = tkTrack.querySelector(".ticker__group"), gw = 0, tx = 0, hover = false, drag = null, holdUntil = 0, tkVis = true, last = 0, selfSet = false;
+    function tkSize() {
+      var groups = tkTrack.querySelectorAll(".ticker__group");
+      gw = groups[1] ? groups[1].offsetLeft - groups[0].offsetLeft : tkGroup.offsetWidth;
+      var need = Math.ceil(2 + tk.clientWidth / Math.max(1, gw)) + 1;
+      for (var i = groups.length; i < need; i++) { var c = tkGroup.cloneNode(true); c.setAttribute("aria-hidden", "true"); tkTrack.appendChild(c); }
+      if (tx < gw) { tx = gw; setX(); }
+    }
+    function setX() { selfSet = true; tk.scrollLeft = tx; }
+    function wrap() {
+      if (!gw) return 0;
+      var d = 0;
+      if (tx < gw * 0.5) d = gw; else if (tx >= gw * 1.5) d = -gw;
+      if (d) { tx += d; setX(); }
+      return d;
+    }
+    tk.addEventListener("scroll", function () {
+      if (selfSet) { selfSet = false; return; }
+      tx = tk.scrollLeft; holdUntil = performance.now() + 1500;
+      if (!drag) wrap();
+    }, { passive: true });
+    tk.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hover = true; });
+    tk.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hover = false; });
+    tk.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button) return;
+      drag = { x: e.clientX, s: tx, moved: false };
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) < 4) return;
+      if (!drag.moved) { drag.moved = true; tk.classList.add("is-drag"); }
+      tx = drag.s - dx; setX();
+      var d = wrap(); drag.s += d;
+    });
+    window.addEventListener("pointerup", function () { if (!drag) return; drag = null; tk.classList.remove("is-drag"); holdUntil = performance.now() + 1200; });
+    tk.addEventListener("touchstart", function () { holdUntil = performance.now() + 4000; }, { passive: true });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { tkVis = es[0].isIntersecting; }).observe(tk);
+    function tkFrame(now) {
+      requestAnimationFrame(tkFrame);
+      var dt = last ? Math.min(64, now - last) : 16; last = now;
+      if (reduce || !tkVis || hover || drag || now < holdUntil || !gw) return;
+      tx += dt * 0.045; setX(); wrap();
+    }
+    tkSize(); window.addEventListener("resize", tkSize); window.addEventListener("load", tkSize);
+    requestAnimationFrame(tkFrame);
   }
   var cta = document.getElementById("cta"), candles = document.querySelectorAll(".candle");
   if (cta && candles.length) {

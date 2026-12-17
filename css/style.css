@@ -22,8 +22,9 @@ html[data-lang="es"] [lang="en"] { display: none !important; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
-body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+body { overflow-x: clip; margin: 0; background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
 img, video { display: block; max-width: 100%; }
+main { overflow-x: clip; }
 a { color: var(--rose-soft); }
 a:hover { color: #fff; }
 h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.15; margin: 0 0 0.6em; text-wrap: balance; }
@@ -106,10 +107,10 @@ html[data-lang="es"] .lang-toggle__opt[data-for="es"] { color: #fff; }
 .card video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; filter: brightness(1.3) contrast(1.05); }
 .card h3 { margin: 22px 24px 8px; }
 .card p { margin: 0 24px 26px; color: var(--ink-soft); font-size: 15px; }
-.facts { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.facts { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .facts li { border-top: 2px solid var(--rose); padding-top: 14px; font-size: 15px; color: var(--ink-soft); }
 .facts strong { display: block; font-family: var(--display); font-size: 17px; color: #fff; margin-bottom: 4px; }
-@media (max-width: 960px) { .cards { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; } .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 960px) { .cards { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; } .facts { grid-template-columns: 1fr; } }
 
 .legend { position: relative; overflow: hidden; }
 .legend__bg { position: absolute; inset: 0; background: url("../assets/img/lore-bg.jpg") center / cover no-repeat; opacity: 0.28; }

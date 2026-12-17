@@ -15,8 +15,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/cinzel-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=40">
-  <link rel="stylesheet" href="css/experience.css?v=40">
+  <script>document.documentElement.className+=" js gate-closed";if("scrollRestoration" in history)history.scrollRestoration="manual";</script>
+  <link rel="stylesheet" href="css/style.css?v=41">
+  <link rel="stylesheet" href="css/experience.css?v=41">
 </head>
 <body>
   <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="es">Saltar al contenido</span></a>
@@ -51,14 +52,14 @@
       <canvas class="hero__dust" aria-hidden="true"></canvas>
       <div class="hero__inner">
         <h1 id="hero-title" class="visually-hidden">Weeping Rose</h1>
-        <img class="hero__logo" src="assets/img/logo.png" alt="Weeping Rose" width="1000" height="428">
-        <p class="hero__tagline">
+        <img class="hero__logo bleed" src="assets/img/logo.png" alt="Weeping Rose" width="1000" height="428">
+        <p class="hero__tagline bleed" style="--bd:.35s">
           <span lang="en">You can't be seen.<br><em>But you can be heard.</em></span>
           <span lang="es">No puede verte.<br><em>Pero te oye.</em></span>
         </p>
-        <p class="hero__sub">
-          <span lang="en">First-person psychological horror · PC (Windows &amp; Linux) · Coming soon to Steam</span>
-          <span lang="es">Terror psicológico en primera persona · PC (Windows y Linux) · Próximamente en Steam</span>
+        <p class="hero__sub bleed" style="--bd:.6s">
+          <span lang="en">Survival Horror · Psychological Horror · First Person · PC (Windows &amp; Linux)</span>
+          <span lang="es">Survival Horror · Terror Psicológico · Primera Persona · PC (Windows y Linux)</span>
         </p>
         <div class="hero__ctas">
           <a class="btn" href="https://store.steampowered.com/app/5778070/" target="_blank" rel="noopener">
@@ -66,11 +67,12 @@
             <span lang="en">Wishlist on Steam</span><span lang="es">Añadir a la lista de deseados</span>
           </a>
           <a class="btn btn--ghost" href="#legend">
-            <span lang="en">Hear the legend</span><span lang="es">Escucha la leyenda</span>
+            <span lang="en">Discover the legend</span><span lang="es">Descubre la leyenda</span>
           </a>
         </div>
       </div>
       <a class="hero__scroll" href="#game" aria-label="Scroll"><span></span></a>
+      <a class="hero__swipe" href="#game" aria-label="Scroll"><svg viewBox="0 0 40 56" width="34" height="48" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 30V12a3 3 0 0 1 6 0v14m0-3a3 3 0 0 1 6 0v4m0-2a3 3 0 0 1 6 0v8c0 9-5 14-11 14h-2c-5 0-7-3-10-8l-4-7a3 3 0 0 1 5-3l3 4"/></svg></a>
       <div class="doors" id="doors" aria-hidden="true">
         <div class="gate__scene" id="gate-scene">
           <div class="gate__light"></div>
@@ -79,6 +81,7 @@
           <img class="gate__wall" src="assets/img/gate-wall.webp" alt="" width="1536" height="1152">
           <div class="gate__shade"></div>
         </div>
+        <p class="doors__hint"><span data-mouse><span lang="en">Click to enter</span><span lang="es">Haz clic para entrar</span></span><span data-touch><span lang="en">Tap to enter</span><span lang="es">Toca para entrar</span></span></p>
       </div>
     </section>
     </div>
@@ -105,18 +108,20 @@
         <div class="about__text reveal">
           <p class="eyebrow"><span lang="en">The game</span><span lang="es">El juego</span></p>
           <h2 id="game-title">
-            <span lang="en">You play as Jimena, a hiker who enters an abandoned church and awakens what was sealed beneath it.</span>
-            <span lang="es">Juegas como Jimena, una excursionista que entra en una iglesia abandonada y despierta lo que estaba sellado bajo ella.</span>
+            <span lang="en">Jimena, a lost hiker, enters an abandoned church and awakens what lay sealed beneath its foundations.</span>
+            <span lang="es">Jimena, una excursionista perdida, entra en una iglesia abandonada y despierta aquello que permanecía sellado bajo sus cimientos.</span>
           </h2>
           <div lang="en">
-            <p>Weeping Rose is a first-person psychological horror game set in an abandoned Visigothic basilica in the middle of the Extremaduran meadow.</p>
-            <p>You are Jimena. You came looking for a quiet place among the stones. Something called you from within. Something made you break the seal. Now Lucía, daughter of the goddess Ataecina, imprisoned beneath the church for seven centuries, walks its halls once more.</p>
-            <p>Lucía can't see. But every step, every door, every held breath reaches her. And nobody knows these walls better.</p>
+            <p>Weeping Rose is a first-person survival and psychological horror game set in an ancient Visigothic basilica in the middle of the Extremaduran meadow.</p>
+            <p>You play as Jimena, a young hiker trying to escape her reality. Lost in your thoughts, night falls and you end up lost in the Extremaduran countryside. In the distance you glimpse a church and decide to take shelter inside.</p>
+            <p>You shouldn't have. Without knowing it, you have broken the seal that kept an ancient pagan creature locked away. Now you are trapped with it.</p>
+            <p>It can't see you, but it hears every step, every door, every held breath... And it wants to play with you.</p>
           </div>
           <div lang="es">
-            <p>Weeping Rose es un juego de terror psicológico en primera persona ambientado en una basílica visigoda abandonada en mitad de la dehesa extremeña.</p>
-            <p>Eres Jimena. Llegaste buscando un lugar tranquilo entre las piedras. Algo te llamó desde dentro. Algo te hizo romper el sello. Ahora Lucía, la hija de la diosa Ataecina, encerrada bajo la iglesia durante siete siglos, vuelve a recorrer sus pasillos.</p>
-            <p>No puede verte. Pero te oye: cada paso, cada puerta, cada respiración contenida. Y nadie conoce estos muros mejor.</p>
+            <p>Weeping Rose es un juego de supervivencia y terror psicológico en primera persona, ambientado en una antigua basílica visigoda en medio de la dehesa extremeña.</p>
+            <p>Juegas como Jimena, una joven senderista que intenta evadirse de su realidad. Sumida en tus pensamientos, cae la noche y acabas perdida en la campiña extremeña. A lo lejos, vislumbras una iglesia y decides refugiarte en su interior.</p>
+            <p>No debiste hacerlo. Sin saberlo, has roto el sello que mantenía encerrada a una criatura pagana y ancestral. Ahora estás atrapada con ella.</p>
+            <p>No puede verte, pero oye cada paso, cada puerta, cada respiración contenida... Y quiere jugar contigo.</p>
           </div>
         </div>
         <figure class="about__media reveal">
@@ -129,35 +134,34 @@
       <div class="container">
         <p class="eyebrow center"><span lang="en">Rules of the basilica</span><span lang="es">Las reglas de la basílica</span></p>
         <h2 id="features-title" class="center">
-          <span lang="en">No weapons. Only your wits.</span>
-          <span lang="es">Sin armas. Solo tu ingenio.</span>
+          <span lang="en">Silence, stealth and wits.</span>
+          <span lang="es">Silencio, sigilo e ingenio.</span>
         </h2>
         <ol class="rules" id="rules">
           <li class="rule" data-video="assets/video/seestatue.mp4">
             <span class="rule__num" aria-hidden="true">I</span>
             <h3 class="rule__title"><span lang="en">Make no sound</span><span lang="es">No hagas ruido</span></h3>
-            <p class="rule__text"><span lang="en">The creature is blind, but it hears everything. Running, slamming a door or knocking something over will draw it to you.</span><span lang="es">La criatura es ciega, pero lo oye todo. Correr, cerrar una puerta de golpe o tirar un objeto la atraerá hacia ti.</span></p>
+            <p class="rule__text"><span lang="en">The creature is sensitive to light, but its hearing is exceptional. Running, cranking the flashlight or dropping an object will draw it to you.</span><span lang="es">La criatura es sensible a la luz, pero tiene un oído excepcional. Correr, cargar la linterna o tirar un objeto la atraerá hacia ti.</span></p>
             <video class="rule__inline" src="assets/video/seestatue.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
           </li>
           <li class="rule" data-video="assets/video/hunted.mp4">
             <span class="rule__num" aria-hidden="true">II</span>
-            <h3 class="rule__title"><span lang="en">Never hide twice in the same place</span><span lang="es">No te escondas dos veces en el mismo sitio</span></h3>
-            <p class="rule__text"><span lang="en">It remembers where you have hidden. A hiding spot that worked once will be the first place it checks next time.</span><span lang="es">Recuerda dónde te has escondido. Un escondite que funcionó una vez será el primer lugar que revise la próxima vez.</span></p>
+            <h3 class="rule__title"><span lang="en">Don't stand still</span><span lang="es">No te detengas</span></h3>
+            <p class="rule__text"><span lang="en">It remembers what you have done before. Find new strategies to keep moving forward.</span><span lang="es">Puede recordar tus acciones pasadas. Busca nuevas estrategias para poder avanzar.</span></p>
             <video class="rule__inline" src="assets/video/hunted.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
           </li>
           <li class="rule" data-video="assets/video/breakstatue.mp4">
             <span class="rule__num" aria-hidden="true">III</span>
-            <h3 class="rule__title"><span lang="en">The flashlight is a double-edged sword</span><span lang="es">La linterna es un arma de doble filo</span></h3>
-            <p class="rule__text"><span lang="en">Shining it on the creature drives it back for a moment, but it also reveals your position.</span><span lang="es">Apuntar a la criatura la hace retroceder un momento, pero también revela tu posición.</span></p>
+            <h3 class="rule__title"><span lang="en">Use your surroundings</span><span lang="es">Aprovecha el entorno</span></h3>
+            <p class="rule__text"><span lang="en">It can sense your silhouette through echolocation, but it is very sensitive to noise. Blend in among the statues and defend yourself with whatever is around you.</span><span lang="es">Puede intuir tu silueta por ecolocalización, pero es muy sensible al ruido. Camúflate entre las estatuas y defiéndete con lo que tengas alrededor.</span></p>
             <video class="rule__inline" src="assets/video/breakstatue.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
           </li>
         </ol>
         <div class="peek" id="peek" aria-hidden="true"><video muted loop playsinline preload="none"></video></div>
         <ul class="facts">
-          <li><strong><span lang="en">No weapons</span><span lang="es">Sin armas</span></strong><span lang="en">Hide, listen and escape.</span><span lang="es">Escóndete, escucha y escapa.</span></li>
-          <li><strong><span lang="en">No health bar</span><span lang="es">Sin barra de vida</span></strong><span lang="en">If it catches you, the game is over.</span><span lang="es">Si te atrapa, la partida termina.</span></li>
-          <li><strong><span lang="en">From anywhere</span><span lang="es">Desde cualquier sitio</span></strong><span lang="en">It can emerge from walls and ceilings.</span><span lang="es">Puede surgir de paredes y techos.</span></li>
-          <li><strong><span lang="en">Real folklore</span><span lang="es">Folclore real</span></strong><a href="#place"><span lang="en">Inspired by Santa Lucía del Trampal.</span><span lang="es">Inspirado en Santa Lucía del Trampal.</span></a></li>
+          <li><strong>360°</strong><span lang="en">It can climb walls and ceilings. Watch your surroundings.</span><span lang="es">Puede escalar paredes y el techo, vigila tus alrededores.</span></li>
+          <li><strong><span lang="en">Real folklore</span><span lang="es">Folclore real</span></strong><span lang="en">Inspired by real Hispanic mythology and places.</span><span lang="es">Inspirado en mitología y lugares hispanos reales.</span></li>
+          <li><strong><span lang="en">No weapons</span><span lang="es">Sin armas</span></strong><span lang="en">Light and sound can distract it, but they won't stop it for long.</span><span lang="es">La luz y el sonido pueden despistarla, pero no la detendrán por mucho tiempo.</span></li>
         </ul>
       </div>
     </section>
@@ -167,38 +171,38 @@
       <div class="container legend__inner">
         <p class="eyebrow center"><span lang="en">The legend</span><span lang="es">La leyenda</span></p>
         <h2 id="legend-title" class="center">
-          <span lang="en">What happened in Alcuéscar</span>
-          <span lang="es">Lo que pasó en Alcuéscar</span>
+          <span lang="en">Ballad of the Damned Girl of Alcuéscar</span>
+          <span lang="es">Romance de la condenada de Alcuéscar</span>
         </h2>
         <ol class="thorn">
           <li class="thorn__vine" aria-hidden="true"><svg class="vine" xmlns="http://www.w3.org/2000/svg"></svg></li>
           <li class="thorn__chapter">
             <img class="rose" src="assets/img/rose-1.webp" alt="" loading="lazy">
-            <figure class="thorn__img thorn__img--real"><span class="arch"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Paisaje_de_Alcu%C3%A9scar.jpg/960px-Paisaje_de_Alcu%C3%A9scar.jpg" alt="" loading="lazy" width="960" height="640" referrerpolicy="no-referrer"><span class="thorn__petals" aria-hidden="true"></span></span><figcaption><a href="https://commons.wikimedia.org/wiki/File:Paisaje_de_Alcu%C3%A9scar.jpg" target="_blank" rel="noopener">Puertomenesteo</a> · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
-            <p class="thorn__when"><span lang="en">Late 13th century</span><span lang="es">Finales del siglo XIII</span></p>
-            <h3><span lang="en">Elvira's pact</span><span lang="es">El pacto de Elvira</span></h3>
-            <p><span lang="en">Beneath the village of Alcuéscar, the cult of Ataecina, goddess of fertility and the underworld, survived in secret. Elvira begged the goddess for a child. She was given a daughter, born blind, with eyes as black as coal.</span><span lang="es">Bajo la aldea de Alcuéscar sobrevivía en secreto el culto a Ataecina, diosa de la fertilidad y del inframundo. Elvira le suplicó un hijo. La diosa le dio una hija, nacida ciega y con los ojos negros como el carbón.</span></p>
+            <figure class="thorn__img thorn__img--real"><span class="arch"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Paisaje_de_Alcu%C3%A9scar.jpg/960px-Paisaje_de_Alcu%C3%A9scar.jpg" alt="" loading="lazy" width="960" height="640" referrerpolicy="no-referrer"><span class="thorn__petals" aria-hidden="true"></span></span></figure>
+            <p class="thorn__when"><p class="thorn__when"><span lang="en">Late 13th century</span><span lang="es">Finales del siglo XIII</span></p>
+            <h3><span lang="en">The pact with Ataecina</span><span lang="es">El Pacto con Ataecina</span></h3>
+            <p class="romance"><span lang="en"><span class="st"><span class="v">Far away in Alcuéscar's lands,</span><span class="v">under stone and earth so cold,</span><span class="v">lies a sad and mournful legend</span><span class="v">fear kept hidden, never told.</span></span><span class="st"><span class="v">A mother with no consolation</span><span class="v">begged Ataecina in her plight</span><span class="v">for a child of her own body,</span><span class="v">weeping in the broad daylight.</span></span><span class="st"><span class="v">"I shall give you what you long for,"</span><span class="v">the voice of the goddess replied,</span><span class="v">"but one half shall be of shadow,</span><span class="v">and one half my blood, divine."</span></span><span class="st"><span class="v">So the girl was born with no eyes,</span><span class="v">with the look of a shy beast wild,</span><span class="v">yet her mother rocked her gently,</span><span class="v">with no malice, loved her child.</span></span></span><span lang="es"><span class="st"><span class="v">Allá en tierras de Alcuéscar,</span><span class="v">bajo piedra y tierra fría,</span><span class="v">yace una triste leyenda</span><span class="v">que el miedo dejó escondida.</span></span><span class="st"><span class="v">Una madre sin consuelo</span><span class="v">a Ataecina le pedía</span><span class="v">un hijo de sus entrañas,</span><span class="v">llorando a la luz del día.</span></span><span class="st"><span class="v">«Te daré lo que deseas</span><span class="v">—respondió la voz divina—,</span><span class="v">mas mitad será de sombra,</span><span class="v">mitad sangre de la mía».</span></span><span class="st"><span class="v">Nació la niña sin ojos,</span><span class="v">con gesto de bestia esquiva,</span><span class="v">mas su madre la acunaba</span><span class="v">con cariño y sin malicia.</span></span></span></p>
           </li>
           <li class="thorn__chapter">
             <img class="rose" src="assets/img/rose-2.webp" alt="" loading="lazy">
             <figure class="thorn__img"><span class="arch"><img src="assets/img/shot-1-thumb.jpg" alt="" loading="lazy" width="640" height="360"><span class="thorn__petals" aria-hidden="true"></span></span></figure>
-            <p class="thorn__when"><span lang="en">The sacrifice</span><span lang="es">El sacrificio</span></p>
-            <h3><span lang="en">Roses and thorns</span><span lang="es">Rosas y espinas</span></h3>
-            <p><span lang="en">When the father tried to kill the child, Elvira offered her own life in exchange. Roses and thorns burst from her womb and formed a cradle around the girl. The Church turned that image into a saint: Our Lady of the Weeping Roses.</span><span lang="es">Cuando el padre intentó matar a la niña, Elvira ofreció su vida a cambio. De su vientre brotaron rosas y espinas que formaron una cuna alrededor de la niña. La Iglesia convirtió esa imagen en una santa: Santa María de las Rosas Sollozantes.</span></p>
+            <p class="thorn__when"><p class="thorn__when"><span lang="en">The sacrifice</span><span lang="es">El Sacrificio</span></p>
+            <h3><span lang="en">Roses and thorns</span><span lang="es">Rosas y Espinas</span></h3>
+            <p class="romance"><span lang="en"><span class="st"><span class="v">But the father, struck with horror,</span><span class="v">sought to take her life away;</span><span class="v">to the goddess cried the mother:</span><span class="v">"Take my blood for hers, I pray!"</span></span><span class="st"><span class="v">To save her little daughter,</span><span class="v">dead the mother fell that day;</span><span class="v">from her womb, all stained with bleeding,</span><span class="v">roses and thorns burst their way,</span><span class="v">and within a cradle of flowers</span><span class="v">wrapped the girl where she lay.</span></span></span><span lang="es"><span class="st"><span class="v">El padre, con espanto,</span><span class="v">quiso quitarle la vida;</span><span class="v">clamó la madre a la diosa:</span><span class="v">«¡Cobra mi sangre por vida!».</span></span><span class="st"><span class="v">Por salvar a su pequeña,</span><span class="v">la madre muerta caía;</span><span class="v">de su vientre ensangrentado</span><span class="v">brotaron rosas y espinas,</span><span class="v">que en una cuna de flores</span><span class="v">arroparon a la niña.</span></span></span></p>
           </li>
           <li class="thorn__chapter">
             <img class="rose" src="assets/img/rose-3.webp" alt="" loading="lazy">
-            <figure class="thorn__img thorn__img--real"><span class="arch"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Francesco_del_Cossa%2C_Saint_Lucy%2C_c._1473-1474%2C_NGA_369.jpg/960px-Francesco_del_Cossa%2C_Saint_Lucy%2C_c._1473-1474%2C_NGA_369.jpg" alt="" loading="lazy" width="960" height="640" referrerpolicy="no-referrer"><span class="thorn__petals" aria-hidden="true"></span></span><figcaption><a href="https://commons.wikimedia.org/wiki/File:Francesco_del_Cossa,_Saint_Lucy,_c._1473-1474,_NGA_369.jpg" target="_blank" rel="noopener">Francesco del Cossa, c. 1473 (National Gallery of Art)</a> · Wikimedia Commons · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 / dominio público</a></figcaption></figure>
-            <p class="thorn__when"><span lang="en">Seven centuries</span><span lang="es">Siete siglos</span></p>
-            <h3><span lang="en">The name that hid her</span><span lang="es">El nombre que la ocultó</span></h3>
-            <p><span lang="en">The girl was sealed beneath the basilica, and the cult of Ataecina was replaced by that of Saint Lucy, patron of the blind and of light. Her name became Lucía.</span><span lang="es">La niña fue sellada bajo la basílica, y el culto a Ataecina se sustituyó por el de Santa Lucía, patrona de los ciegos y de la luz. Su nombre pasó a ser Lucía.</span></p>
+            <figure class="thorn__img thorn__img--real"><span class="arch"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Francesco_del_Cossa%2C_Saint_Lucy%2C_c._1473-1474%2C_NGA_369.jpg/960px-Francesco_del_Cossa%2C_Saint_Lucy%2C_c._1473-1474%2C_NGA_369.jpg" alt="" loading="lazy" width="960" height="640" referrerpolicy="no-referrer"><span class="thorn__petals" aria-hidden="true"></span></span></figure>
+            <p class="thorn__when"><p class="thorn__when"><span lang="en">Seven centuries locked away</span><span lang="es">Siete Siglos Encerrada</span></p>
+            <h3><span lang="en">The Church hid her</span><span lang="es">La Iglesia la Ocultó</span></h3>
+            <p class="romance"><span lang="en"><span class="st"><span class="v">With the father and mother dead now,</span><span class="v">came the holy Church one day;</span><span class="v">they all sought to put her to death,</span><span class="v">but the thorns kept them at bay.</span></span><span class="st"><span class="v">Fearful of the evil omen,</span><span class="v">they buried the girl below;</span><span class="v">on the altar of the goddess</span><span class="v">they raised a chapel of stone.</span></span><span class="st"><span class="v">To erase that buried secret,</span><span class="v">to Saint Lucy they would pray:</span><span class="v">oh, the irony of praising</span><span class="v">the saint of sight that way,</span><span class="v">while beneath, deep in the shadows,</span><span class="v">weeps a blind girl locked away!</span></span></span><span lang="es"><span class="st"><span class="v">Muertos ya padre y madre,</span><span class="v">la santa Iglesia venía;</span><span class="v">quisieron darle la muerte,</span><span class="v">mas el espino los hería.</span></span><span class="st"><span class="v">Temerosos del presagio,</span><span class="v">enterraron a la niña;</span><span class="v">sobre el altar de la diosa</span><span class="v">alzaron una capilla.</span></span><span class="st"><span class="v">Por borrar aquel secreto,</span><span class="v">rezaron a Santa Lucía:</span><span class="v">¡qué ironía venerar</span><span class="v">a la santa de la vista,</span><span class="v">mientras bajo la penumbra</span><span class="v">llora una ciega cautiva!</span></span></span></p>
           </li>
           <li class="thorn__chapter thorn__chapter--now">
             <img class="rose" src="assets/img/rose-4.webp" alt="" loading="lazy">
-            <figure class="thorn__img thorn__img--real"><span class="arch"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Santa_Luc%C3%ADa_del_Trampal_01%2C_Alcu%C3%A9scar.jpg/960px-Santa_Luc%C3%ADa_del_Trampal_01%2C_Alcu%C3%A9scar.jpg" alt="" loading="lazy" width="960" height="640" referrerpolicy="no-referrer"><span class="thorn__petals" aria-hidden="true"></span></span><figcaption><a href="https://commons.wikimedia.org/wiki/File:Santa_Luc%C3%ADa_del_Trampal_01,_Alcu%C3%A9scar.jpg" target="_blank" rel="noopener">Jesusccastillo</a> · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure>
-            <p class="thorn__when"><span lang="en">Today</span><span lang="es">Hoy</span></p>
-            <h3><span lang="en">Jimena breaks the seal</span><span lang="es">Jimena rompe el sello</span></h3>
-            <p><span lang="en">While hiking near the church, Jimena finds the entrance to the crypt and goes down. Without knowing it, she breaks the seal. What lies below has not heard a living soul in seven hundred years. Now it hears her.</span><span lang="es">Durante una ruta cerca de la iglesia, Jimena encuentra la entrada a la cripta y baja. Sin saberlo, rompe el sello. Lo que hay abajo lleva setecientos años sin oír a nadie. Ahora la oye a ella.</span></p>
+            <figure class="thorn__img thorn__img--real"><span class="arch"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Santa_Luc%C3%ADa_del_Trampal_01%2C_Alcu%C3%A9scar.jpg/960px-Santa_Luc%C3%ADa_del_Trampal_01%2C_Alcu%C3%A9scar.jpg" alt="" loading="lazy" width="960" height="640" referrerpolicy="no-referrer"><span class="thorn__petals" aria-hidden="true"></span></span></figure>
+            <p class="thorn__when"><p class="thorn__when"><span lang="en">Today</span><span lang="es">Actualidad</span></p>
+            <h3><span lang="en">Jimena breaks the seal</span><span lang="es">Jimena Rompe el Sello</span></h3>
+            <p class="romance"><span lang="en"><span class="st"><span class="v">Oh, poor little girl, Lucía,</span><span class="v">cursed by fear and left to lie!</span><span class="v">Still imprisoned underground,</span><span class="v">keeping her rage alive,</span><span class="v">waiting for someone to free her</span><span class="v">so her justice may arrive.</span></span></span><span lang="es"><span class="st"><span class="v">¡Ay, pobre niña Lucía,</span><span class="v">por el miedo maldecida!</span><span class="v">Bajo el suelo sigue presa,</span><span class="v">guardando su rabia viva,</span><span class="v">esperando quien la suelte</span><span class="v">para cobrar su justicia.</span></span></span></p>
           </li>
         </ol>
       </div>
@@ -206,52 +210,35 @@
 
     <section class="section place" id="place" aria-labelledby="place-title">
       <div class="container">
-        <p class="eyebrow center"><span lang="en">The place is real</span><span lang="es">El lugar existe</span></p>
-        <h2 id="place-title" class="center"><span lang="en">Jimena's field notebook</span><span lang="es">El cuaderno de campo de Jimena</span></h2>
-        <p class="place__lede center"><span lang="en">The typed notes are real history; the red ink is Jimena's.</span><span lang="es">Lo escrito a máquina es historia real; la tinta roja es de Jimena.</span></p>
+                <h2 id="place-title" class="center"><span lang="en">Jimena's field notebook</span><span lang="es">El cuaderno de campo de Jimena</span></h2>
         <div class="notebook" id="notebook">
           <div class="notebook__page notebook__page--l">
             <p class="typed"><b>Santa Lucía del Trampal</b> · Alcuéscar (Cáceres)</p>
-            <p class="typed"><span lang="en">Visigothic church raised between the 7th and 8th centuries, one of the very few still standing in the south of the peninsula. A monastery stood around it.</span><span lang="es">Iglesia visigoda levantada entre los siglos VII y VIII, una de las pocas que siguen en pie en el sur de la península. A su alrededor hubo un monasterio.</span></p>
-            <p class="typed"><span lang="en">Roman altars dedicated to <b>Ataecina</b>, a Lusitanian goddess linked to the underworld, were found in its walls and surroundings: the Christian church rose over an older sanctuary.</span><span lang="es">En sus muros y alrededores aparecieron aras romanas dedicadas a <b>Ataecina</b>, diosa lusitana ligada al inframundo: la iglesia cristiana se levantó sobre un santuario anterior.</span></p>
-            <p class="typed"><span lang="en"><b>Saint Lucy</b>, patron of the blind and of light. Painters show her holding her own eyes.</span><span lang="es"><b>Santa Lucía</b>, patrona de los ciegos y de la luz. Los pintores la representan sosteniendo sus propios ojos.</span></p>
+            <p class="typed"><span lang="en">Visigothic church raised between the 7th and 8th centuries. It is the only church of its kind still standing in the southern half of the Iberian Peninsula. A monastery once stood around it.</span><span lang="es">Iglesia visigoda levantada entre los siglos VII y VIII. Es la única de su tipo que sigue en pie en la mitad sur de la península ibérica. A su alrededor hubo un monasterio.</span></p>
+            <p class="typed"><span lang="en">More than a dozen Roman altars dedicated to <b>Ataecina</b> were found in its walls and surroundings. She was a pre-Roman Hispanic goddess of the underworld and of fertility and rebirth, identified by the Romans with Proserpina. Her sacred animal was the <b>goat</b>: bronze goat figurines were left as offerings in her sanctuaries.</span><span lang="es">En sus muros y alrededores aparecieron más de una docena de aras romanas dedicadas a <b>Ataecina</b>, diosa hispana prerromana del inframundo y de la fertilidad y el renacer, que los romanos identificaron con Proserpina. Su animal simbólico era la <b>cabra</b>: en sus santuarios se ofrecían figurillas de cabras en bronce.</span></p>
+            <p class="typed"><span lang="en">The inscriptions call her <i>Dea Sancta Turibrigensis</i>, "the goddess of <b>Turóbriga</b>": the ancient city of her main cult, which many place in these very lands of Alcuéscar. The Christian church rose over her sanctuary.</span><span lang="es">Las inscripciones la llaman <i>Dea Sancta Turibrigensis</i>, «la diosa de <b>Turóbriga</b>»: la antigua ciudad de su culto principal, que muchos sitúan en estas mismas tierras de Alcuéscar. La iglesia cristiana se levantó sobre su santuario.</span></p>
+            <p class="typed"><span lang="en"><b>Saint Lucy</b>, patron of the blind and of sight. Painters show her holding her own eyes.</span><span lang="es"><b>Santa Lucía</b>, patrona de los ciegos y de la vista. Los pintores la representan sosteniendo sus propios ojos.</span></p>
             <p class="hand hand--note"><span lang="en">Why would they build a church for the blind on top of a goddess of the dead?</span><span lang="es">¿Por qué levantar una iglesia para los ciegos encima de una diosa de los muertos?</span></p>
-            <p class="hand hand--note hand--late"><span lang="en">I'm going in tonight. Quietly.</span><span lang="es">Esta noche entro. Sin hacer ruido.</span></p>
+            <p class="hand hand--note hand--late"><span lang="en">What were they trying to hide?</span><span lang="es">¿Qué querían ocultar?</span></p>
           </div>
           <div class="notebook__page notebook__page--r">
-            <figure class="polaroid ph--print p1" tabindex="0" data-full="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Santa_Luc%C3%ADa_del_Trampal_01%2C_Alcu%C3%A9scar.jpg/960px-Santa_Luc%C3%ADa_del_Trampal_01%2C_Alcu%C3%A9scar.jpg" data-credit="Jesusccastillo · CC BY-SA 4.0">
+            <figure class="polaroid ph--print p1" tabindex="0" data-full="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Santa_Luc%C3%ADa_del_Trampal_01%2C_Alcu%C3%A9scar.jpg/960px-Santa_Luc%C3%ADa_del_Trampal_01%2C_Alcu%C3%A9scar.jpg">
               <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Santa_Luc%C3%ADa_del_Trampal_01%2C_Alcu%C3%A9scar.jpg/960px-Santa_Luc%C3%ADa_del_Trampal_01%2C_Alcu%C3%A9scar.jpg" alt="The church, from the west" loading="lazy" referrerpolicy="no-referrer" draggable="false">
-              <figcaption class="hand"><span lang="en">The church, from the west</span><span lang="es">La iglesia, desde el oeste</span></figcaption>
             </figure>
-            <figure class="polaroid ph--polaroid p2" tabindex="0" data-full="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Puerta_septentrional_de_la_Iglesia_de_Santa_Luc%C3%ADa_del_Trampal%2C_Alcu%C3%A9scar.jpg/960px-Puerta_septentrional_de_la_Iglesia_de_Santa_Luc%C3%ADa_del_Trampal%2C_Alcu%C3%A9scar.jpg" data-credit="Jl FilpoC · CC BY 4.0">
+            <figure class="polaroid ph--polaroid p2" tabindex="0" data-full="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Puerta_septentrional_de_la_Iglesia_de_Santa_Luc%C3%ADa_del_Trampal%2C_Alcu%C3%A9scar.jpg/960px-Puerta_septentrional_de_la_Iglesia_de_Santa_Luc%C3%ADa_del_Trampal%2C_Alcu%C3%A9scar.jpg">
               <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Puerta_septentrional_de_la_Iglesia_de_Santa_Luc%C3%ADa_del_Trampal%2C_Alcu%C3%A9scar.jpg/960px-Puerta_septentrional_de_la_Iglesia_de_Santa_Luc%C3%ADa_del_Trampal%2C_Alcu%C3%A9scar.jpg" alt="North door. Locked." loading="lazy" referrerpolicy="no-referrer" draggable="false">
-              <figcaption class="hand"><span lang="en">North door. Locked.</span><span lang="es">Puerta norte. Cerrada.</span></figcaption>
             </figure>
-            <figure class="polaroid ph--taped p3" tabindex="0" data-full="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Santa_Luc%C3%ADa_del_Trampal_%2814031113285%29.jpg/960px-Santa_Luc%C3%ADa_del_Trampal_%2814031113285%29.jpg" data-credit="Ángel M. Felicísimo · CC BY-SA 2.0">
+            <figure class="polaroid ph--taped p3" tabindex="0" data-full="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Santa_Luc%C3%ADa_del_Trampal_%2814031113285%29.jpg/960px-Santa_Luc%C3%ADa_del_Trampal_%2814031113285%29.jpg">
               <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Santa_Luc%C3%ADa_del_Trampal_%2814031113285%29.jpg/960px-Santa_Luc%C3%ADa_del_Trampal_%2814031113285%29.jpg" alt="Inside. Something below?" loading="lazy" referrerpolicy="no-referrer" draggable="false">
-              <figcaption class="hand"><span lang="en">Inside. Something below?</span><span lang="es">Dentro. ¿Algo debajo?</span></figcaption>
             </figure>
-            <figure class="polaroid ph--postcard p4" tabindex="0" data-full="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Francesco_del_Cossa%2C_Saint_Lucy%2C_c._1473-1474%2C_NGA_369.jpg/960px-Francesco_del_Cossa%2C_Saint_Lucy%2C_c._1473-1474%2C_NGA_369.jpg" data-credit="Francesco del Cossa, c. 1473 (National Gallery of Art) · CC0 / dominio público">
+            <figure class="polaroid ph--postcard p4" tabindex="0" data-full="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Francesco_del_Cossa%2C_Saint_Lucy%2C_c._1473-1474%2C_NGA_369.jpg/960px-Francesco_del_Cossa%2C_Saint_Lucy%2C_c._1473-1474%2C_NGA_369.jpg">
               <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Francesco_del_Cossa%2C_Saint_Lucy%2C_c._1473-1474%2C_NGA_369.jpg/960px-Francesco_del_Cossa%2C_Saint_Lucy%2C_c._1473-1474%2C_NGA_369.jpg" alt="She holds her eyes." loading="lazy" referrerpolicy="no-referrer" draggable="false">
-              <figcaption class="hand"><span lang="en">She holds her eyes.</span><span lang="es">Sostiene sus ojos.</span></figcaption>
             </figure>
-            <figure class="polaroid ph--film p5" tabindex="0" data-full="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Paisaje_de_Alcu%C3%A9scar.jpg/960px-Paisaje_de_Alcu%C3%A9scar.jpg" data-credit="Puertomenesteo · CC BY-SA 4.0">
+            <figure class="polaroid ph--film p5" tabindex="0" data-full="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Paisaje_de_Alcu%C3%A9scar.jpg/960px-Paisaje_de_Alcu%C3%A9scar.jpg">
               <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Paisaje_de_Alcu%C3%A9scar.jpg/960px-Paisaje_de_Alcu%C3%A9scar.jpg" alt="Alcuéscar from the hill" loading="lazy" referrerpolicy="no-referrer" draggable="false">
-              <figcaption class="hand"><span lang="en">Alcuéscar from the hill</span><span lang="es">Alcuéscar desde el cerro</span></figcaption>
             </figure>
           </div>
         </div>
-        <details class="credits">
-          <summary><span lang="en">Photo credits</span><span lang="es">Créditos de las fotos</span></summary>
-          <ul>
-            <li><a href="https://commons.wikimedia.org/wiki/File:Santa_Luc%C3%ADa_del_Trampal_01,_Alcu%C3%A9scar.jpg" target="_blank" rel="noopener">Jesusccastillo</a> · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
-            <li><a href="https://commons.wikimedia.org/wiki/File:Puerta_septentrional_de_la_Iglesia_de_Santa_Luc%C3%ADa_del_Trampal,_Alcu%C3%A9scar.jpg" target="_blank" rel="noopener">Jl FilpoC</a> · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
-            <li><a href="https://commons.wikimedia.org/wiki/File:Santa_Luc%C3%ADa_del_Trampal_(14031113285).jpg" target="_blank" rel="noopener">Ángel M. Felicísimo</a> · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a></li>
-            <li><a href="https://commons.wikimedia.org/wiki/File:Francesco_del_Cossa,_Saint_Lucy,_c._1473-1474,_NGA_369.jpg" target="_blank" rel="noopener">Francesco del Cossa, c. 1473 (National Gallery of Art)</a> · Wikimedia Commons · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 / dominio público</a></li>
-            <li><a href="https://commons.wikimedia.org/wiki/File:Paisaje_de_Alcu%C3%A9scar.jpg" target="_blank" rel="noopener">Puertomenesteo</a> · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
-          </ul>
-          <p><span lang="en">Colour and contrast adjusted on this site. Original files on Wikimedia Commons.</span><span lang="es">Color y contraste ajustados en esta web. Archivos originales en Wikimedia Commons.</span></p>
-        </details>
       </div>
     </section>
 
@@ -259,7 +246,7 @@
       <div class="hscroll" id="hscroll"><div class="hscroll__pin">
       <div class="container">
         <p class="eyebrow center"><span lang="en">Gallery</span><span lang="es">Galería</span></p>
-        <h2 id="gallery-title" class="center"><span lang="en">What your flashlight finds</span><span lang="es">Lo que encuentra tu linterna</span></h2>
+        <h2 id="gallery-title" class="center"><span lang="en">Use your flashlight</span><span lang="es">Usa tu linterna</span></h2>
         <div class="track" id="track">
           <button class="shot" type="button" data-full="assets/img/shot-1.jpg"><img src="assets/img/shot-1-thumb.jpg" alt="The Virgin of the Weeping Roses in the sanctuary" loading="lazy" width="640" height="360"></button>
           <button class="shot" type="button" data-full="assets/img/shot-2.jpg"><img src="assets/img/shot-2-thumb.jpg" alt="Gallery of statues in the basilica" loading="lazy" width="640" height="360"></button>
@@ -334,8 +321,8 @@
         <p class="eyebrow center"><span lang="en">Behind the game</span><span lang="es">Detrás del juego</span></p>
         <h2 id="maker-title" class="center"><span lang="en">The team</span><span lang="es">El equipo</span></h2>
         <p class="maker__lede center">
-          <span lang="en">Weeping Rose is an independent game developed in Madrid. Its setting is based on <a href="#place">Santa Lucía del Trampal</a>, a Visigothic church in Alcuéscar (Cáceres).</span>
-          <span lang="es">Weeping Rose es un juego independiente desarrollado en Madrid. Su escenario está basado en <a href="#place">Santa Lucía del Trampal</a>, una iglesia visigoda de Alcuéscar (Cáceres).</span>
+          <span lang="en">Weeping Rose is an independent game developed in Madrid by a small team with few resources. It started as a final degree project, and thanks to all your support we will be able to take it much further.</span>
+          <span lang="es">Weeping Rose es un juego independiente desarrollado en Madrid por un grupo pequeño sin muchos recursos. Comenzó siendo un trabajo de fin de grado y gracias a todo vuestro apoyo vamos a poder llevarlo mucho más allá.</span>
         </p>
         <ul class="deck" id="deck">
           <li class="card ">
@@ -466,6 +453,32 @@
         </div>
       </div>
     </section>
+    <section class="annex" id="annex" aria-labelledby="annex-title">
+      <div class="container">
+        <h2 id="annex-title" class="annex__title"><span lang="en">Annex · Credits and sources</span><span lang="es">Anexo · Créditos y fuentes</span></h2>
+        <div class="annex__cols">
+          <div>
+            <h3><span lang="en">Photographs</span><span lang="es">Fotografías</span></h3>
+            <ul>
+              <li><span lang="en">Santa Lucía del Trampal, west side</span><span lang="es">Santa Lucía del Trampal, lado oeste</span>: <a href="https://commons.wikimedia.org/wiki/File:Santa_Luc%C3%ADa_del_Trampal_01,_Alcu%C3%A9scar.jpg" target="_blank" rel="noopener">Jesusccastillo</a> · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+              <li><span lang="en">North door</span><span lang="es">Puerta norte</span>: <a href="https://commons.wikimedia.org/wiki/File:Puerta_septentrional_de_la_Iglesia_de_Santa_Luc%C3%ADa_del_Trampal,_Alcu%C3%A9scar.jpg" target="_blank" rel="noopener">Jl FilpoC</a> · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+              <li><span lang="en">Interior</span><span lang="es">Interior</span>: <a href="https://commons.wikimedia.org/wiki/File:Santa_Luc%C3%ADa_del_Trampal_(14031113285).jpg" target="_blank" rel="noopener">Ángel M. Felicísimo</a> · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a></li>
+              <li><span lang="en">Saint Lucy</span><span lang="es">Santa Lucía</span>: <a href="https://commons.wikimedia.org/wiki/File:Francesco_del_Cossa,_Saint_Lucy,_c._1473-1474,_NGA_369.jpg" target="_blank" rel="noopener">Francesco del Cossa, c. 1473 (National Gallery of Art, Washington)</a> · Wikimedia Commons · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></li>
+              <li><span lang="en">Landscape of Alcuéscar</span><span lang="es">Paisaje de Alcuéscar</span>: <a href="https://commons.wikimedia.org/wiki/File:Paisaje_de_Alcu%C3%A9scar.jpg" target="_blank" rel="noopener">Puertomenesteo</a> · Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+            </ul>
+            <p class="annex__note"><span lang="en">Colour and contrast adjusted on this site.</span><span lang="es">Color y contraste ajustados en esta web.</span></p>
+          </div>
+          <div>
+            <h3><span lang="en">Sources</span><span lang="es">Fuentes</span></h3>
+            <ul>
+              <li><a href="https://humanidadesdigitales.uc3m.es/s/DEPHis/item/52882" target="_blank" rel="noopener"><span lang="en">Altar to Dea Domina Sancta Turibrigensis Adaecina, Santa Lucía del Trampal</span><span lang="es">Ara a Dea Domina Sancta Turibrigensis Adaecina, Santa Lucía del Trampal</span></a> · DEPHis, UC3M</li>
+              <li><a href="https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Santa_Luc%C3%ADa_del_Trampal" target="_blank" rel="noopener">Basílica de Santa Lucía del Trampal</a> · Wikipedia</li>
+              <li><a href="https://es.wikipedia.org/wiki/Ataecina" target="_blank" rel="noopener">Ataecina</a> · Wikipedia</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -482,7 +495,7 @@
   </dialog>
 
   <script src="js/main.js"></script>
-  <script src="js/experience.js?v=40"></script>
+  <script src="js/experience.js?v=41"></script>
   <script type="module" src="js/community.js"></script>
 </body>
 </html>
