@@ -32,13 +32,13 @@
 .vine .grow { transform-box: fill-box; transform-origin: 0% 50%; transform: scale(0); transition: transform .7s cubic-bezier(.3,1.5,.5,1); }
 .vine .grow.is-on { transform: scale(1); }
 .vine__thorn.grow { transform-origin: 0% 50%; }
-.thorn__chapter { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 220px; grid-template-rows: auto auto 1fr; column-gap: 40px; align-items: start; }
+.thorn__chapter { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 340px; grid-template-rows: auto auto 1fr; column-gap: 40px; align-items: start; }
 .thorn__chapter > :not(.rose):not(.thorn__img) { grid-column: 1; }
 .thorn__when { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--rose-soft); }
 .thorn__chapter h3 { margin-bottom: 10px; }
 .thorn__chapter p:last-child { color: var(--ink); margin: 0; }
 .romance { font-style: italic; font-size: 16px; line-height: 1.5; }
-.romance > span[lang] { display: block; columns: 2; column-gap: 40px; }
+.romance > span[lang] { display: block; }
 .romance .st { display: block; margin-bottom: .85em; break-inside: avoid; }
 .romance .st:last-child { margin-bottom: 0; }
 .romance .v { display: block; }
@@ -59,7 +59,7 @@
 .thorn__when, .thorn__chapter h3 { opacity: clamp(.08, calc(var(--q) * 3), 1); transform: translateY(calc((1 - min(1, var(--q) * 3)) * 12px)); transition: opacity .2s linear, transform .2s linear; }
 .scrub .v, .scrub .sw { opacity: clamp(.12, calc((var(--q) * 1.25 - .15) * var(--n) - var(--i)), 1); transition: opacity .25s linear; }
 
-.thorn__img { grid-column: 2; grid-row: 1 / span 3; align-self: start; justify-self: center; position: relative; margin: 4px 0 0; width: 200px; }
+.thorn__img { grid-column: 2; grid-row: 1 / span 3; align-self: start; justify-self: center; position: relative; margin: 4px 0 0; width: 320px; }
 .arch { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #000;
   border-radius: 999px 999px 8px 8px / 46% 46% 8px 8px;
   box-shadow: 0 0 0 1px rgba(255,138,163,.35), 0 0 0 7px rgba(13,5,8,.9), 0 0 0 8px rgba(255,138,163,.18), 0 24px 50px rgba(0,0,0,.6);
@@ -83,12 +83,16 @@
   100% { opacity: 0; transform: translate(var(--dx, 30px), 220px) rotate(var(--rot, 280deg)); }
 }
 
+@media (min-width: 761px) {
+  .thorn__img { align-self: stretch; }
+  .thorn__img .arch { height: 100%; min-height: 280px; aspect-ratio: auto; }
+}
 @media (max-width: 760px) {
   .thorn { padding-left: 56px; gap: 36px; }
   .romance > span[lang] { columns: 1; }
   .thorn__vine { width: 44px; }
   .thorn__chapter { grid-template-columns: 1fr; }
-  .thorn__img { grid-column: 1; grid-row: auto; order: -1; margin: 0 0 14px; width: min(170px, 52%); justify-self: center; }
+  .thorn__img { grid-column: 1; grid-row: auto; order: -1; margin: 0 0 14px; width: min(260px, 68%); justify-self: center; }
   .rose { left: -60px; top: -8px; width: 50px; }
 }
 
@@ -232,6 +236,7 @@ html.hint-done .hero__scroll, html.hint-done .hero__swipe { opacity: 0; visibili
 .ph--print figcaption { margin-top: 6px; }
 .ph--polaroid { padding: 10px 10px 34px; background: #f4efe6; }
 .ph--polaroid img { aspect-ratio: 1; object-fit: cover; }
+.p2 img { aspect-ratio: 3 / 4; object-position: 50% 40%; }
 .ph--polaroid figcaption { position: absolute; left: 12px; right: 12px; bottom: 10px; }
 .ph--polaroid::before { content: ""; position: absolute; top: -12px; left: 50%; width: 84px; height: 24px; margin-left: -42px; background: rgba(230,220,190,.75); box-shadow: 0 1px 2px rgba(0,0,0,.2); transform: rotate(-3deg); }
 .ph--taped { padding: 0; background: #000; box-shadow: 0 6px 14px rgba(0,0,0,.5), 6px 12px 22px rgba(0,0,0,.25); }
@@ -248,7 +253,7 @@ html.hint-done .hero__scroll, html.hint-done .hero__swipe { opacity: 0; visibili
 .ph--film::before, .ph--film::after { content: ""; position: absolute; left: 0; right: 0; height: 6px; background: repeating-linear-gradient(90deg, transparent 0 6px, #d9ccb0 6px 13px, transparent 13px 20px); }
 .ph--film::before { top: 7px; } .ph--film::after { bottom: 7px; }
 .ph--film figcaption { position: absolute; left: 10px; bottom: -28px; }
-.ph--film img { filter: sepia(.15) contrast(1.15) brightness(.9); }
+.ph--film img { filter: saturate(.45) sepia(.35) contrast(1.08) brightness(.78); aspect-ratio: 2.4 / 1; object-fit: cover; object-position: 50% 55%; }
 
 .p1 { left: 2%; top: 26px; width: 56%; --rot: -4deg; }
 .p2 { left: 60%; top: 14px; width: 36%; --rot: 5deg; }
